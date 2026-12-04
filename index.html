@@ -1,1650 +1,963 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>九龍靈光小學｜六年級《兒時記趣》零打字蝴蝶效應寫作遊戲（繁中・英文・泰文）</title>
-  <link rel="icon" href="data:," />
-  <!-- 載入 Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- 載入繁體中文、英文、泰文清晰字體 -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Sans+Thai:wght@400;500;700&display=swap" rel="stylesheet" />
-
-  <style>
-    body {
-      font-family: 'Inter', 'Noto Sans TC', 'Noto Sans Thai', sans-serif;
-      background-color: #f0f5fa;
-      color: #1e3a5f;
-    }
-
-    /* 教育卡片質感 */
-    .edu-card {
-      background: #ffffff;
-      border-radius: 18px;
-      border: 1.5px solid #dbe5f0;
-      box-shadow: 0 4px 14px rgba(30, 58, 95, 0.06);
-    }
-
-    /* 遊戲選擇卡片互動樣式 */
-    .choice-card {
-      transition: all 0.18s cubic-bezier(0.22, 1, 0.36, 1);
-      cursor: pointer;
-      user-select: none;
-    }
-    .choice-card:hover {
-      transform: translateY(-2px);
-      border-color: #0d9488;
-      background-color: #f0fdfa;
-      box-shadow: 0 6px 16px rgba(13, 148, 136, 0.12);
-    }
-    .choice-selected {
-      border-color: #0f766e !important;
-      background-color: #ccfbf1 !important;
-      box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.28);
-    }
-
-    /* 語言輔助切換控制（英文與泰文） */
-    body.hide-en .lang-en { display: none !important; }
-    body.hide-th .lang-th { display: none !important; }
-
-    /* 課堂寫作技巧高光標記 */
-    .skills-on .hl-desc {
-      background-color: #fee2e2;
-      color: #991b1b;
-      padding: 1px 5px;
-      border-radius: 5px;
-      border-bottom: 2px solid #ef4444;
-    }
-    .skills-on .hl-emotion {
-      background-color: #dcfce7;
-      color: #166534;
-      padding: 1px 5px;
-      border-radius: 5px;
-      border-bottom: 2px solid #22c55e;
-    }
-    .skills-on .hl-action {
-      background-color: #cffafe;
-      color: #155e75;
-      padding: 1px 5px;
-      border-radius: 5px;
-      border-bottom: 2px solid #06b6d4;
-    }
-    .skills-on .hl-face {
-      background-color: #fef9c3;
-      color: #854d0e;
-      padding: 1px 5px;
-      border-radius: 5px;
-      border-bottom: 2px solid #eab308;
-    }
-    .skills-on .hl-thought {
-      background-color: #fae8ff;
-      color: #86198f;
-      padding: 1px 5px;
-      border-radius: 5px;
-      border-bottom: 2px solid #d946ef;
-    }
-    .skills-on .hl-moral {
-      background-color: #ffedd5;
-      color: #9a3412;
-      padding: 1px 5px;
-      border-radius: 5px;
-      border-bottom: 2px solid #f97316;
-      font-weight: 700;
-    }
-
-    /* 蝴蝶效應連鎖徽章動畫 */
-    @keyframes popBadge {
-      0% { transform: scale(0.95); }
-      50% { transform: scale(1.03); }
-      100% { transform: scale(1); }
-    }
-    .chain-pill {
-      animation: popBadge 0.25s ease;
-    }
-
-    /* 列印專用樣式 */
-    @media print {
-      .no-print { display: none !important; }
-      body { background: #ffffff !important; padding: 0 !important; }
-      #viewMap { display: block !important; }
-      .edu-card { box-shadow: none !important; border: 1.5px solid #1e3a5f !important; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:,">
+<title>渴望與失望｜Wishes &amp; Disappointment</title>
+<style>
+:root{
+  --ink:#193b32;--green:#176b53;--green-dark:#10523f;
+  --mint:#eaf7ef;--blue:#eaf1ff;--paper:#fff;
+  --line:#dce6df;--muted:#526b62;--amber:#fff4d8;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;color:var(--ink);background:#f2f6f3;
+  font-family:system-ui,-apple-system,"Segoe UI","Noto Sans TC",
+  "Noto Sans Thai","Leelawadee UI","Thonburi",sans-serif;
+  font-size:16px;line-height:1.65;
+}
+button,textarea{font:inherit}
+button{
+  border:1px solid var(--line);border-radius:12px;
+  padding:10px 14px;background:white;color:var(--ink);
+  cursor:pointer;touch-action:manipulation;
+  transition:background .15s,border-color .15s,box-shadow .15s;
+  max-width:100%;overflow-wrap:anywhere;
+}
+button:hover{border-color:var(--green);background:#f2fbf5}
+button:focus-visible,summary:focus-visible{
+  outline:3px solid #e2ae35;outline-offset:3px;
+}
+.zh{display:block}
+small{
+  display:block;font-size:12px;line-height:1.55;
+  font-weight:400;color:var(--muted);margin-top:3px;
+  overflow-wrap:anywhere;
+}
+small[lang="th"],.translation[lang="th"]{font-size:14px;line-height:1.8}
+h1,h2,h3,h4,p{margin-top:0}
+h1{font-size:27px;line-height:1.35;margin-bottom:8px}
+h1 small{font-size:16px}
+h2{font-size:21px;line-height:1.45}
+h3{font-size:17px;margin-bottom:14px}
+h4{font-size:14px;margin:12px 0 8px}
+p{margin-bottom:12px}
+header{
+  color:white;
+  background:linear-gradient(120deg,#176b53,#215e64);
+  border-bottom:5px solid #bfe8ce;
+}
+header small{color:#deeee5}
+.wrap{max-width:1160px;margin:auto;padding-left:18px;padding-right:18px}
+.top{
+  display:flex;justify-content:space-between;align-items:center;
+  gap:24px;padding-top:25px;padding-bottom:24px;
+}
+.top p{margin:0;font-size:14px}
+.languages{display:flex;gap:8px;flex-shrink:0}
+.languages button{
+  color:white;background:rgba(255,255,255,.08);
+  border-color:rgba(255,255,255,.3);font-size:13px;
+}
+.languages button small{color:inherit}
+.languages button.active{background:white;color:var(--green-dark)}
+main{padding-top:22px;padding-bottom:30px}
+.card{
+  background:var(--paper);border:1px solid var(--line);
+  border-radius:18px;box-shadow:0 5px 20px rgba(25,59,50,.045);
+}
+.hero{padding:24px;background:linear-gradient(120deg,#fffdf4,#effaf3)}
+.hero h2{margin-bottom:18px}
+.targets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.targets>div{
+  background:rgba(255,255,255,.85);border:1px solid #e4e9dc;
+  border-radius:12px;padding:12px;font-size:14px;font-weight:700;
+}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:18px 0}
+.tabs button{font-weight:700}
+.tabs .active,.steps .active{background:var(--green);color:white;border-color:var(--green)}
+.tabs .active small,.steps .active small{color:#e5f7ed}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:18px;align-items:start}
+article,aside{min-width:0}
+aside{position:sticky;top:18px}
+.group{padding:20px;margin-bottom:15px}
+.stepbox{padding:18px;margin-bottom:15px}
+.step-title{display:flex;align-items:center;gap:15px}
+.step-title>.zh{font-weight:700}
+.progress{height:7px;background:#e5ece7;border-radius:20px;margin:14px 0;overflow:hidden}
+.progress i{display:block;height:100%;background:var(--green);border-radius:20px}
+.steps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
+.steps button{padding:8px 3px;font-size:12px;border-radius:8px}
+.steps small{font-size:10px}
+.choice-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,195px),1fr));gap:10px}
+.story-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.choice{text-align:left;padding:14px;border:2px solid #e0e9e2;align-self:stretch}
+.choice>.zh{font-weight:700}
+.choice.selected{border-color:var(--green);background:#effaf2;box-shadow:0 0 0 1px var(--green)}
+.tick{float:right;margin-left:8px;color:var(--green);font-weight:800}
+.emoji{display:block;font-size:31px;margin-bottom:7px}
+.subgoal{margin-top:9px;padding-top:9px;border-top:1px solid #e0ebe2;font-size:13px;font-weight:400}
+.subgoal small{font-size:11px}
+.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:15px}
+.step-actions{justify-content:space-between;margin-bottom:20px}
+.primary{background:var(--green);color:white;border-color:var(--green)}
+.primary:hover{background:var(--green-dark);color:white}
+.primary small{color:#edf7f1}
+.secondary{background:#f6faf7}
+.summary-icon{font-size:40px;margin-bottom:7px}
+.sample{border-left:3px solid #9cccb0;background:#f5faf6;padding:11px 13px;margin:12px 0;border-radius:0 10px 10px 0}
+.note,.privacy{font-size:12px;color:var(--muted)}
+.note small,.privacy small{font-size:11px}
+.privacy{padding:10px}
+.notice{background:var(--amber);border:1px solid #ebd597;border-radius:12px;padding:13px;margin-bottom:14px;font-size:13px}
+.reference{margin-top:16px}
+.paragraph{padding:15px;background:#f7faf7;border:1px solid #e0e9e2;border-radius:12px;margin-bottom:12px}
+.paragraph p{line-height:1.95;margin-bottom:9px}
+.translation{font-size:13px;color:var(--muted);line-height:1.8}
+mark{padding:1px 2px;border-radius:3px;font-weight:700;color:inherit}
+mark.hope{background:#d9f2df}
+mark.sad{background:#dfeaff}
+summary{cursor:pointer;font-weight:700}
+summary .zh{display:inline}
+summary small{margin-left:18px}
+textarea{
+  width:100%;min-height:270px;resize:vertical;
+  padding:16px;margin-top:15px;border:2px solid #c6d9cc;
+  border-radius:13px;background:#fffef9;color:#183f67;
+  font-size:19px;line-height:1.95;
+}
+textarea:focus{outline:3px solid #d3eadb;border-color:var(--green)}
+.checks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:15px}
+.checks>div{border-radius:12px;padding:12px;font-size:20px;font-weight:800}
+.checks .zh{font-size:12px;font-weight:600;margin-top:6px}
+.checks small{font-size:10px}
+.ok{background:#e7f7eb;border:1px solid #b7ddc1}
+.pending{background:#fff6df;border:1px solid #e9dba9}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:12px}
+.word-chip{background:#eef5f0;border:1px solid #d6e5db;border-radius:9px;padding:7px 10px;font-size:13px}
+.word-chip small{font-size:10px}
+.word-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.word-tile{padding:12px;border:1px solid #dce8df;border-radius:12px;background:#f8fbf8}
+.word-tile .zh{font-size:18px;font-weight:750}
+footer{text-align:center;margin-top:25px;color:var(--muted);font-size:12px}
+footer small{font-size:11px}
+.toast{
+  position:fixed;z-index:50;left:50%;bottom:22px;transform:translateX(-50%);
+  width:max-content;max-width:calc(100% - 30px);padding:14px 22px;
+  background:#173e31;color:white;border-radius:13px;box-shadow:0 8px 30px #0003;
+}
+.toast small{color:#e1f4e8}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+#printSheet{display:none}
+@media(max-width:850px){
+  .layout{grid-template-columns:1fr}
+  aside{position:static;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .top{align-items:flex-start}
+  .languages{flex-direction:column}
+}
+@media(max-width:530px){
+  .wrap{padding-left:12px;padding-right:12px}
+  .top{display:block;padding-top:20px}
+  h1{font-size:24px}
+  .languages{flex-direction:row;margin-top:16px}
+  .languages button{flex:1}
+  .hero,.group{padding:16px}
+  .targets{grid-template-columns:1fr;gap:7px}
+  .targets>div{padding:9px 12px}
+  .targets small{margin-top:0}
+  .story-grid{grid-template-columns:1fr}
+  .steps{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .tabs button{font-size:13px;padding:10px 5px}
+  .tabs small{font-size:10px}
+  .checks{grid-template-columns:1fr}
+  .word-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  aside{display:block}
+  textarea{font-size:18px;min-height:300px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media print{
+  body{background:white;color:black}
+  #app{display:none!important}
+  #printSheet{display:block;padding:12mm;max-width:190mm;margin:auto}
+  #printSheet h1{font-size:21px}
+  #printSheet p{font-size:17px;line-height:2}
+  #printSheet small{font-size:11px;color:#555}
+}
+</style>
 </head>
-<body class="min-h-screen pb-14">
+<body>
+<div id="app"></div>
+<article id="printSheet"></article>
+<noscript>
+  請開啟 JavaScript 使用互動寫作功能。
+  Please enable JavaScript.
+  โปรดเปิดใช้งาน JavaScript
+</noscript>
 
-  <!-- ==================== 頂部導航列（繁中・英文・泰文三語） ==================== -->
-  <header class="bg-gradient-to-r from-[#115e59] via-[#1e3a5f] to-[#1d4ed8] text-white shadow-lg sticky top-0 z-40 no-print">
-    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-center gap-3">
-        <div class="w-11 h-11 rounded-2xl bg-white/15 flex items-center justify-center text-2xl shadow-inner">
-          🦋
-        </div>
-        <div>
-          <div class="text-base sm:text-lg font-black tracking-wide">
-            九龍靈光小學｜六年級《兒時記趣》蝴蝶效應寫作遊戲
-          </div>
-          <div class="text-xs text-teal-100 flex flex-wrap gap-x-3">
-            <span class="lang-en">🇬🇧 G6 "Childhood Fun" Butterfly-Effect Writing Game (Zero Typing)</span>
-            <span class="lang-th">🇹🇭 เกมเลือกเส้นเรื่อง ป.6 "เรื่องสนุกวัยเด็ก" (ไม่ต้องพิมพ์)</span>
-          </div>
-        </div>
+<script>
+"use strict";
+const T=(z,e,h)=>[z,e,h];
+const R=(z,e,h,f)=>({
+  name:T(z,e,h),
+  pro:T(f?"她":"他",f?"she":"he",f?"เธอ":"เขา"),
+  obj:T(f?"她":"他",f?"her":"him",f?"เธอ":"เขา")
+});
+const roles={
+  mum:R("媽媽","Mum","แม่",true),
+  dad:R("爸爸","Dad","พ่อ",false),
+  sister:R("姐姐","my older sister","พี่สาว",true),
+  brother:R("哥哥","my older brother","พี่ชาย",false),
+  girl:R("女同學","my female classmate","เพื่อนร่วมชั้นผู้หญิง",true),
+  boy:R("男同學","my male classmate","เพื่อนร่วมชั้นผู้ชาย",false),
+  teacherF:R("女老師","my female teacher","คุณครูผู้หญิง",true),
+  teacherM:R("男老師","my male teacher","คุณครูผู้ชาย",false)
+};
+
+const stories=[
+{
+  icon:"🎂",
+  name:T("生日遊樂場","A birthday outing","เที่ยวสวนสนุกวันเกิด"),
+  goal:T("到遊樂場慶祝生日","visit a theme park for my birthday","ไปฉลองวันเกิดที่สวนสนุก"),
+  roles:["mum","dad"],
+  prep:[
+    T("我提早收拾背包，連睡覺也想起遊戲設施。","I packed my bag early and thought about the rides at bedtime.","ฉันจัดกระเป๋าไว้ล่วงหน้า และคิดถึงเครื่องเล่นแม้ตอนเข้านอน"),
+    T("我畫了一張遊玩清單，反覆想像當天的情景。","I drew a list of rides and imagined the day again and again.","ฉันวาดรายการเครื่องเล่นและจินตนาการถึงวันนั้นซ้ำแล้วซ้ำเล่า"),
+    T("我特意選好衣服，希望留下快樂的生日回憶。","I chose my clothes carefully, hoping for happy birthday memories.","ฉันตั้งใจเลือกเสื้อผ้า หวังว่าจะมีความทรงจำวันเกิดที่มีความสุข")
+  ],
+  events:[
+    T("遊樂場因暴雨暫停開放，行程只好取消。","The park closed because of heavy rain, so the outing was cancelled.","สวนสนุกปิดเพราะฝนตกหนัก จึงต้องยกเลิกการเดินทาง"),
+    T("{person}突然發燒，不能陪我出門。","{person} suddenly developed a fever and could not go out with me.","{person}มีไข้ขึ้นกะทันหัน จึงออกไปกับฉันไม่ได้"),
+    T("{person}臨時需要加班，生日行程落空了。","{person} had to work overtime unexpectedly, so the birthday outing fell through.","{person}ต้องทำงานล่วงหน้ากะทันหัน แผนเที่ยววันเกิดจึงไม่ได้เป็นไปตามหวัง")
+  ]
+},
+{
+  icon:"🚌",
+  name:T("學校郊遊","A school outing","ทัศนศึกษากับโรงเรียน"),
+  goal:T("參加學校安排的郊遊","join the school outing","ไปทัศนศึกษากับโรงเรียน"),
+  roles:["girl","boy","teacherF","teacherM"],
+  prep:[
+    T("我把水壺放進背包，興奮地談論活動。","I packed my water bottle and talked excitedly about the activities.","ฉันใส่ขวดน้ำลงในกระเป๋า และคุยเรื่องกิจกรรมอย่างตื่นเต้น"),
+    T("我反覆看活動介紹，想像沿途的風景。","I kept reading about the outing and imagining the scenery.","ฉันอ่านรายละเอียดกิจกรรมซ้ำ ๆ และจินตนาการถึงวิวระหว่างทาง"),
+    T("我列出想觀察的事物，連文具也準備好了。","I listed things to observe and even prepared my stationery.","ฉันจดสิ่งที่อยากสังเกต และเตรียมเครื่องเขียนไว้พร้อม")
+  ],
+  events:[
+    T("天文台發出暴雨警告，學校宣布取消活動。","A rainstorm warning was issued, and the school cancelled the outing.","มีประกาศเตือนฝนตกหนัก โรงเรียนจึงยกเลิกกิจกรรม"),
+    T("旅遊巴臨時發生故障，當天的郊遊被取消。","The coach broke down unexpectedly, and that day's outing was cancelled.","รถทัศนศึกษาเสียกะทันหัน จึงยกเลิกการเดินทางในวันนั้น"),
+    T("出發前我突然發燒，只能留在家中休息。","I developed a fever before departure and had to rest at home.","ก่อนออกเดินทางฉันมีไข้ขึ้นกะทันหัน จึงต้องพักอยู่บ้าน")
+  ]
+},
+{
+  icon:"🏆",
+  name:T("朗誦比賽","A recitation contest","การแข่งขันท่องบทประพันธ์"),
+  goal:T("在朗誦比賽中得獎","win a prize in a recitation contest","ได้รับรางวัลในการแข่งขันท่องบทประพันธ์"),
+  roles:["mum","dad","teacherF","teacherM"],
+  prep:[
+    T("我每天對着鏡子練習，仔細調整語氣。","I practised in front of the mirror every day and adjusted my tone.","ฉันฝึกหน้ากระจกทุกวัน และปรับน้ำเสียงอย่างตั้งใจ"),
+    T("我把難讀的字圈起來，反覆練習發音。","I circled difficult words and practised their pronunciation repeatedly.","ฉันวงคำที่อ่านยากและฝึกออกเสียงซ้ำ ๆ"),
+    T("我認真背熟篇章，連停頓的位置也作了記號。","I memorised the passage and marked where to pause.","ฉันท่องบทให้คล่องและทำเครื่องหมายจุดที่ต้องหยุด")
+  ],
+  events:[
+    T("公布名次時，我的名字沒有出現在得獎名單上。","When the results were announced, I was not on the prize list.","เมื่อประกาศผล ไม่มีชื่อฉันอยู่ในรายชื่อผู้ได้รับรางวัล"),
+    T("上台後我太緊張，忘記句子，最後沒有得獎。","I became nervous on stage, forgot some lines and did not win a prize.","ฉันตื่นเต้นบนเวทีจนลืมบท และสุดท้ายไม่ได้รับรางวัล"),
+    T("比賽前我的聲音沙啞，只好退出比賽。","My voice became hoarse before the contest, so I had to withdraw.","ก่อนแข่งขันเสียงฉันแหบ จึงต้องถอนตัว")
+  ]
+},
+{
+  icon:"🐱",
+  name:T("領養小貓","Adopting a kitten","รับลูกแมวมาเลี้ยง"),
+  goal:T("領養心儀的小貓","adopt the kitten I loved","รับลูกแมวที่ชอบมาเลี้ยง"),
+  roles:["mum","dad"],
+  prep:[
+    T("我查閱照顧小貓的方法，還替牠畫了小窩。","I read about kitten care and drew a little bed for it.","ฉันอ่านวิธีดูแลลูกแมวและวาดที่นอนเล็ก ๆ ให้มัน"),
+    T("我想像陪小貓玩耍的情景，心裏十分興奮。","I imagined playing with the kitten and felt excited.","ฉันจินตนาการว่าจะเล่นกับลูกแมวและรู้สึกตื่นเต้น"),
+    T("我記下餵食和清潔的方法，想做個負責任的主人。","I noted feeding and cleaning routines, wanting to be responsible.","ฉันจดวิธีให้อาหารและทำความสะอาด อยากเป็นเจ้าของที่รับผิดชอบ")
+  ],
+  events:[
+    T("中心職員告訴我，那隻小貓已被另一個家庭領養。","The shelter told me that another family had already adopted the kitten.","เจ้าหน้าที่บอกว่ามีครอบครัวอื่นรับลูกแมวตัวนั้นไปแล้ว"),
+    T("{person}發現自己對貓毛過敏，領養計劃只好取消。","{person} discovered a cat allergy, so we had to cancel the adoption plan.","{person}พบว่าตนเองแพ้ขนแมว จึงต้องยกเลิกแผนรับแมวมาเลี้ยง"),
+    T("我們得知住所不准養貓，只好放棄這次領養。","We learned that cats were not allowed in our home, so we gave up this adoption.","เราทราบว่าที่พักไม่อนุญาตให้เลี้ยงแมว จึงต้องยกเลิกการรับเลี้ยงครั้งนี้")
+  ]
+},
+{
+  icon:"🎁",
+  name:T("心愛的積木","The building set I wanted","ชุดตัวต่อที่อยากได้"),
+  goal:T("買到心愛的積木","buy my favourite building set","ซื้อชุดตัวต่อที่ชอบ"),
+  roles:["mum","dad","sister","brother"],
+  prep:[
+    T("我翻看積木的介紹，想像完成後的樣子。","I read about the set and imagined the finished model.","ฉันอ่านรายละเอียดชุดตัวต่อและจินตนาการถึงแบบที่ต่อเสร็จ"),
+    T("我畫好擺放模型的位置，每天數着零用錢。","I drew a space for the model and counted my pocket money daily.","ฉันวาดตำแหน่งที่จะวางโมเดล และนับเงินค่าขนมทุกวัน"),
+    T("我把喜歡的款式記下來，反覆想像組裝的過程。","I wrote down the model I liked and imagined building it.","ฉันจดรุ่นที่ชอบไว้และจินตนาการถึงตอนประกอบซ้ำ ๆ")
+  ],
+  events:[
+    T("到了商店，店員卻說那款積木已經售罄。","At the shop, the assistant said that the set had sold out.","เมื่อถึงร้าน พนักงานกลับบอกว่าชุดตัวต่อรุ่นนั้นขายหมดแล้ว"),
+    T("結帳前我才發現，儲下的零用錢仍然不夠。","Before paying, I realised that I had not saved enough pocket money.","ก่อนจ่ายเงิน ฉันเพิ่งรู้ว่าเงินค่าขนมที่เก็บไว้ยังไม่พอ"),
+    T("網店通知訂單取消，那套積木無法寄出。","The online shop cancelled the order and could not send the set.","ร้านค้าออนไลน์แจ้งยกเลิกคำสั่งซื้อและส่งชุดตัวต่อมาไม่ได้")
+  ]
+},
+{
+  icon:"🤝",
+  name:T("朋友的約定","An arrangement with a friend","นัดหมายกับเพื่อน"),
+  goal:T("和朋友一起到公園玩","go to the park with my friend","ไปเล่นที่สวนสาธารณะกับเพื่อน"),
+  roles:["girl","boy"],
+  prep:[
+    T("我準備好遊戲用品，想像一起大笑的情景。","I prepared some games and imagined us laughing together.","ฉันเตรียมอุปกรณ์เล่นเกมและจินตนาการว่าเราจะหัวเราะด้วยกัน"),
+    T("我提早整理好背包，反覆看見面的時間。","I packed early and kept checking the meeting time.","ฉันจัดกระเป๋าไว้ล่วงหน้าและดูเวลานัดซ้ำ ๆ"),
+    T("我列出想玩的遊戲，恨不得立刻出門。","I listed games to play and could hardly wait to leave.","ฉันจดเกมที่อยากเล่นและแทบจะรอออกจากบ้านไม่ไหว")
+  ],
+  events:[
+    T("{person}突然生病，不能赴約，活動只好取消。","{person} became ill and could not come, so we cancelled our plans.","{person}ป่วยกะทันหันมาไม่ได้ จึงต้องยกเลิกนัด"),
+    T("{person}忘記約定，直到我打電話才想起來。","{person} forgot our arrangement and remembered only when I called.","{person}ลืมนัด และเพิ่งนึกได้เมื่อฉันโทรไป"),
+    T("公園臨時關閉維修，我們當天不能進去玩。","The park closed for repairs, so we could not play there that day.","สวนสาธารณะปิดซ่อมกะทันหัน วันนั้นเราจึงเข้าไปเล่นไม่ได้")
+  ]
+},
+{
+  icon:"🎭",
+  name:T("舞台主角","The leading role","บทนำบนเวที"),
+  goal:T("在學校表演中擔任主角","play the leading role in the school performance","รับบทนำในการแสดงของโรงเรียน"),
+  roles:["girl","boy","teacherF","teacherM"],
+  prep:[
+    T("我反覆朗讀台詞，還對着鏡子練習表情。","I read the lines repeatedly and practised expressions in a mirror.","ฉันอ่านบทซ้ำ ๆ และฝึกสีหน้าหน้ากระจก"),
+    T("我用心練習動作，希望在台上好好表現。","I practised the movements carefully, hoping to perform well.","ฉันฝึกท่าทางอย่างตั้งใจ หวังว่าจะแสดงได้ดีบนเวที"),
+    T("我想像台下的掌聲，連站姿也反覆練習。","I imagined the applause and even practised how to stand.","ฉันจินตนาการถึงเสียงปรบมือ และฝึกแม้กระทั่งท่ายืน")
+  ],
+  events:[
+    T("試演後，老師選了另一位同學擔任主角。","After the audition, the teacher chose another pupil for the lead.","หลังการคัดเลือก ครูเลือกนักเรียนอีกคนให้รับบทนำ"),
+    T("表演前我突然病倒，不能上台演出。","I fell ill before the performance and could not go on stage.","ฉันป่วยกะทันหันก่อนการแสดง จึงขึ้นเวทีไม่ได้"),
+    T("學校臨時取消整場演出，我再也沒有登台的機會。","The school cancelled the whole show, so I lost that chance to perform.","โรงเรียนยกเลิกการแสดงทั้งหมด ฉันจึงพลาดโอกาสขึ้นเวทีครั้งนั้น")
+  ]
+},
+{
+  icon:"🍰",
+  name:T("親手做蛋糕","Baking a cake","ทำเค้กด้วยตัวเอง"),
+  goal:T("親手烤出漂亮的蛋糕","bake a beautiful cake myself","อบเค้กสวย ๆ ด้วยตัวเอง"),
+  roles:["mum","dad","sister","brother"],
+  prep:[
+    T("我仔細看食譜，想像蛋糕出爐時的香氣。","I read the recipe carefully and imagined the smell of the cake.","ฉันอ่านสูตรอย่างละเอียดและจินตนาการถึงกลิ่นเค้กเมื่ออบเสร็จ"),
+    T("我戴好圍裙，把乾淨的工具放在桌上。","I put on an apron and laid clean tools on the table.","ฉันสวมผ้ากันเปื้อนและวางอุปกรณ์สะอาดไว้บนโต๊ะ"),
+    T("我選好模具，還畫了一張蛋糕裝飾圖。","I chose a mould and drew a plan for the decorations.","ฉันเลือกพิมพ์และวาดแบบตกแต่งเค้กไว้")
+  ],
+  events:[
+    T("我忘記留意時間，蛋糕烤焦了，不能享用。","I lost track of time, and the cake burned and could not be eaten.","ฉันลืมดูเวลา เค้กจึงไหม้และกินไม่ได้"),
+    T("我漏加了糖，蛋糕的味道和想像中差很遠。","I forgot the sugar, so the cake tasted very different from what I imagined.","ฉันลืมใส่น้ำตาล รสชาติเค้กจึงต่างจากที่คิดไว้มาก"),
+    T("焗爐突然故障，未熟的蛋糕只好留在模具裏。","The oven broke down, leaving the cake uncooked in its mould.","เตาอบเสียกะทันหัน เค้กที่ยังไม่สุกจึงค้างอยู่ในพิมพ์")
+  ]
+},
+{
+  icon:"📚",
+  name:T("心儀的故事書","The book I wanted","หนังสือนิทานที่อยากอ่าน"),
+  goal:T("借到心儀的故事書","borrow the storybook I wanted","ยืมหนังสือนิทานที่อยากอ่าน"),
+  roles:["mum","dad","girl","boy"],
+  prep:[
+    T("我記好書名和位置，想像故事有多精彩。","I noted the title and location and imagined the exciting story.","ฉันจดชื่อและตำแหน่งหนังสือไว้ และจินตนาการว่าเรื่องจะสนุกแค่ไหน"),
+    T("我親手做了一張書籤，準備慢慢細讀。","I made a bookmark, ready to read the book carefully.","ฉันทำที่คั่นหนังสือเอง เตรียมไว้ค่อย ๆ อ่านอย่างตั้งใจ"),
+    T("我看過內容簡介，對書中的冒險十分好奇。","I read the blurb and became curious about the adventure.","ฉันอ่านเรื่องย่อและอยากรู้เรื่องการผจญภัยในหนังสือมาก")
+  ],
+  events:[
+    T("管理員告訴我，最後一本已經被別人借走了。","The librarian told me that the last copy had already been borrowed.","บรรณารักษ์บอกว่ามีคนยืมเล่มสุดท้ายไปแล้ว"),
+    T("圖書館因緊急維修關閉，我當天不能借書。","The library closed for urgent repairs, so I could not borrow the book.","ห้องสมุดปิดซ่อมฉุกเฉิน วันนั้นฉันจึงยืมหนังสือไม่ได้"),
+    T("辦理借書時，我才發現借書證遺留在家中。","At the desk, I realised that I had left my library card at home.","ตอนยืมหนังสือ ฉันเพิ่งรู้ว่าลืมบัตรห้องสมุดไว้ที่บ้าน")
+  ]
+},
+{
+  icon:"🚲",
+  name:T("學騎單車","Learning to cycle","ฝึกขี่จักรยาน"),
+  goal:T("第一次不用輔助輪騎單車","ride without stabilisers for the first time","ขี่จักรยานโดยไม่ใช้ล้อพยุงเป็นครั้งแรก"),
+  roles:["mum","dad","sister","brother"],
+  prep:[
+    T("我準備好頭盔和護膝，想像自己迎風前進。","I prepared my helmet and knee pads and imagined riding in the breeze.","ฉันเตรียมหมวกและสนับเข่า จินตนาการว่าจะขี่รับลม"),
+    T("我反覆看學習影片，想把每個動作記清楚。","I watched learning videos repeatedly to remember each movement.","ฉันดูวิดีโอสอนซ้ำ ๆ เพื่อจำทุกท่าทางให้ชัดเจน"),
+    T("我先練習保持平衡，盼着能夠獨自騎行。","I practised balancing, hoping to ride on my own.","ฉันฝึกทรงตัวก่อน หวังว่าจะขี่ได้ด้วยตัวเอง")
+  ],
+  events:[
+    T("我試了多次仍未能保持平衡，當天沒有學會。","I tried many times but could not balance and did not learn that day.","ฉันลองหลายครั้งแต่ยังทรงตัวไม่ได้ วันนั้นจึงยังขี่ไม่เป็น"),
+    T("出門前下起大雨，我們只好取消當天的練習。","Heavy rain started before we left, so we cancelled the practice.","ก่อนออกจากบ้านฝนตกหนัก เราจึงต้องยกเลิกการฝึกวันนั้น"),
+    T("準備練習時，單車輪胎漏氣，無法繼續。","Just before practice, a tyre went flat and we could not continue.","ตอนเตรียมฝึก ยางจักรยานรั่วจึงฝึกต่อไม่ได้")
+  ]
+}
+];
+
+const choices={
+time:[
+  T("上星期","Last week","เมื่อสัปดาห์ก่อน"),
+  T("上個月","Last month","เมื่อเดือนก่อน"),
+  T("前幾天","A few days ago","เมื่อไม่กี่วันก่อน")
+],
+wish:[
+  T("盼望","hoped to","หวังว่าจะได้"),
+  T("渴望","longed to","อยากมากที่จะได้"),
+  T("期待","was eager to","เฝ้ารอที่จะได้"),
+  T("期望","hoped to","คาดหวังว่าจะได้")
+],
+hope:[
+  T("我滿懷希望，覺得那天一定很美好。","I was full of hope and thought the day would be wonderful.","ฉันเต็มไปด้วยความหวัง คิดว่าวันนั้นจะต้องดีแน่ ๆ"),
+  T("我熱切盼望這個心願快點實現。","I eagerly hoped that my wish would soon come true.","ฉันเฝ้าหวังอย่างใจจดใจจ่อว่าความปรารถนาจะเป็นจริงเร็ว ๆ นี้"),
+  T("我殷切期望一切能夠順利。","I sincerely hoped that everything would go smoothly.","ฉันหวังอย่างยิ่งว่าทุกอย่างจะราบรื่น"),
+  T("這是我夢寐以求的機會，我十分重視。","It was an opportunity I had dreamed of, and I valued it greatly.","นี่คือโอกาสที่ฉันใฝ่ฝันและให้ความสำคัญมาก")
+],
+sad:[
+  T("那一刻，我感到十分失望。","At that moment, I felt very disappointed.","ตอนนั้นฉันรู้สึกผิดหวังมาก"),
+  T("我沮喪極了，心裏十分難受。","I felt deeply dejected and upset.","ฉันหดหู่มากและรู้สึกไม่สบายใจ"),
+  T("我大失所望，心裏空空的。","I was terribly disappointed and felt empty inside.","ฉันผิดหวังอย่างมากและรู้สึกว่างเปล่าข้างใน"),
+  T("我一時心灰意冷，不知如何是好。","For a while I felt discouraged and did not know what to do.","ชั่วขณะหนึ่งฉันท้อแท้ ไม่รู้ว่าจะทำอย่างไร")
+],
+low:[
+  T("我情緒低落，半天也提不起勁。","My mood was low, and I could not get motivated for a long time.","ฉันอารมณ์หดหู่ ไม่มีกำลังใจอยู่พักใหญ่"),
+  T("我悵然若失，半天也說不出話。","I felt a sense of loss and could not speak for a while.","ฉันรู้สึกเหมือนสูญเสียบางอย่าง พูดไม่ออกอยู่พักหนึ่ง"),
+  T("我黯然神傷，躲在一旁默默嘆氣。","I felt deeply saddened and sighed quietly to one side.","ฉันเศร้าหมองและหลบไปถอนหายใจเงียบ ๆ"),
+  T("想到希望破滅，我忍不住低下頭。","Thinking of my shattered hope, I could not help lowering my head.","เมื่อคิดว่าความหวังพังทลาย ฉันก็อดก้มหน้าไม่ได้")
+],
+body:[
+  T("我低下頭，眼淚在眼眶裏打轉。","I lowered my head as tears welled up in my eyes.","ฉันก้มหน้า น้ำตาคลอเบ้า"),
+  T("我坐在一旁，甚麼也不想說。","I sat to one side and did not want to say anything.","ฉันนั่งอยู่ข้าง ๆ ไม่อยากพูดอะไร"),
+  T("我握緊雙手，心裏像壓着一塊石頭。","I clenched my hands and felt as if a stone weighed on my heart.","ฉันกำมือแน่น รู้สึกเหมือนมีก้อนหินทับอยู่ในใจ")
+],
+end:[
+  T("後來，我向{person}說出感受，{pro}耐心聽着，我才慢慢平靜下來。","Later, I told {person} how I felt. {pro} listened patiently, and I gradually calmed down.","ต่อมาฉันเล่าความรู้สึกให้{person}ฟัง {pro}ตั้งใจฟัง ฉันจึงค่อย ๆ สงบลง"),
+  T("我先讓自己冷靜，再和{person}商量，學着面對不如意的事。","I first calmed down, then talked with {person} and learned to face setbacks.","ฉันทำใจให้สงบก่อน แล้วคุยกับ{person}และเรียนรู้ที่จะรับมือกับเรื่องไม่สมหวัง"),
+  T("雖然心願落空，我仍感謝{person}陪伴，明白失望也是生活的一部分。","Although my wish did not come true, I was grateful for {person}'s company and learned that disappointment is part of life.","แม้ความหวังไม่เป็นจริง ฉันยังขอบคุณ{person}ที่อยู่ข้าง ๆ และเข้าใจว่าความผิดหวังเป็นส่วนหนึ่งของชีวิต")
+]
+};
+
+const words={
+hope:[
+  T("志願","aspiration","ความใฝ่ฝัน"),
+  T("心願","wish","ความปรารถนา"),
+  T("憧憬","look forward to a bright future","วาดหวังถึงอนาคต"),
+  T("理想","ideal or ambition","อุดมคติหรือความมุ่งหมาย"),
+  T("期盼","hope eagerly","เฝ้าหวัง"),
+  T("嚮往","yearn for","ใฝ่ฝันถึง"),
+  T("渴望","long for","ปรารถนาอย่างยิ่ง"),
+  T("盼望","hope for","หวัง"),
+  T("期望","expect or hope","คาดหวัง"),
+  T("期待","look forward to","ตั้งตารอ"),
+  T("滿懷希望","full of hope","เต็มไปด้วยความหวัง"),
+  T("熱切盼望","eagerly hope","เฝ้าหวังอย่างใจจดใจจ่อ"),
+  T("殷切期望","sincerely hope","หวังอย่างยิ่ง"),
+  T("望子成龍","hope for one's child's success","หวังให้ลูกประสบความสำเร็จ"),
+  T("心急如焚","burning with anxiety","ร้อนใจเหมือนไฟเผา"),
+  T("夢寐以求","dream of having","ใฝ่ฝันอยากได้มาโดยตลอด")
+],
+sad:[
+  T("失望","disappointed","ผิดหวัง"),
+  T("情緒","emotion or mood","อารมณ์"),
+  T("低落","low in spirits","หดหู่"),
+  T("沮喪","dejected","หดหู่ท้อแท้"),
+  T("心灰意冷","disheartened","หมดกำลังใจ"),
+  T("大失所望","greatly disappointed","ผิดหวังอย่างมาก"),
+  T("悵然若失","feel a sense of loss","รู้สึกเหมือนสูญเสียบางอย่าง"),
+  T("黯然神傷","deeply saddened","เศร้าหมองอย่างยิ่ง"),
+  T("徹底破滅","completely shattered","พังทลายโดยสิ้นเชิง"),
+  T("一盆涼水","a figurative cold shower","เหมือนถูกสาดน้ำเย็นดับความหวัง"),
+  T("希望破滅","hopes shattered","ความหวังพังทลาย"),
+  T("前景渺茫","bleak prospects","อนาคตดูเลือนราง")
+]
+};
+
+const times=choices.time;
+
+function countHan(s){
+  return(s.match(/[\u3400-\u9fff\uf900-\ufaff]/g)||[]).length;
+}
+
+function resolve(a,i,person){
+  return a[i]
+    .replace(/\{(person|pro|obj)\}/g,(_,key)=>
+      roles[person][key==="person"?"name":key][i])
+    .replace(/([.!?]\s+)([a-z])/g,(_,a,b)=>a+b.toUpperCase());
+}
+
+function compose(s){
+  const st=stories[s.story],r=s.person,paras=[[],[],[]];
+  for(let l=0;l<3;l++){
+    const intro=l===0
+      ?`${times[s.time][0]}，我${choices.wish[s.wish][0]}${st.goal[0]}，還把心願告訴${roles[r].name[0]}。`
+      :l===1
+      ?`${times[s.time][1]}, I ${choices.wish[s.wish][1]} ${st.goal[1]}, and I told ${roles[r].name[1]} about my wish.`
+      :`${times[s.time][2]} ฉัน${choices.wish[s.wish][2]}${st.goal[2]} และเล่าความปรารถนาให้${roles[r].name[2]}ฟัง`;
+    const sep=l===0?"":" ";
+    paras[l].push(
+      intro+sep+resolve(choices.hope[s.hope],l,r)
+      +sep+resolve(st.prep[s.prep],l,r)
+    );
+    let ev=resolve(st.events[s.event],l,r);
+    if(l===1&&!/^(Mum|Dad)\b/.test(ev)){
+      ev=ev[0].toLowerCase()+ev.slice(1);
+    }
+    paras[l].push(
+      (l===0?"可是，":l===1?"However, ":"แต่แล้ว ")+ev
+      +sep+resolve(choices.sad[s.sad],l,r)
+      +sep+resolve(choices.low[s.low],l,r)
+      +sep+resolve(choices.body[s.body],l,r)
+    );
+    paras[l].push(resolve(choices.end[s.end],l,r));
+  }
+  if(countHan(paras[0].join(""))<100){
+    const extra=T(
+      "那份失落令我明白，每個人都會遇到不如意的時候。",
+      "That feeling of loss helped me understand that everyone faces disappointments.",
+      "ความรู้สึกสูญเสียนั้นทำให้ฉันเข้าใจว่า ทุกคนย่อมพบเรื่องไม่สมหวัง"
+    );
+    for(let l=0;l<3;l++)paras[l][2]+=(l===0?"":" ")+extra[l];
+  }
+  return paras;
+}
+
+(function appRuntime(){
+const KEY="wishes-writing-v1";
+const fresh=()=>({
+  story:0,person:"mum",time:0,wish:0,hope:0,prep:0,event:0,
+  sad:0,low:0,body:0,end:0,step:1,view:"builder",lang:"en",
+  draft:"",base:"",dirty:false
+});
+let S=fresh(),toastTimer;
+
+const U={
+ title:T("渴望與失望","Wishes & Disappointment","ความหวังและความผิดหวัง"),
+ subtitle:T("主題式詞語一 · 我的故事寫作坊","Thematic Vocabulary 1 · My Story Workshop","คำศัพท์ตามหัวข้อ 1 · ห้องเขียนเรื่องของฉัน"),
+ task:T("分享一次失望的經驗及感受。","Share a disappointing experience and how you felt.","เล่าประสบการณ์ที่ผิดหวังหนึ่งครั้งและความรู้สึกของตน"),
+ length:T("100–150 個中文字（不計標點）","100–150 Chinese characters, excluding punctuation","อักษรจีน 100–150 ตัว ไม่นับเครื่องหมายวรรคตอน"),
+ h2:T("渴望好詞至少 2 個","At least 2 different words of hope","ใช้คำแสดงความหวังต่างกันอย่างน้อย 2 คำ"),
+ s2:T("失望好詞至少 2 個","At least 2 different words of disappointment","ใช้คำแสดงความผิดหวังต่างกันอย่างน้อย 2 คำ"),
+ story:T("編我的故事","Build my story","สร้างเรื่องของฉัน"),
+ bank:T("好詞好句","Words & sentences","คำศัพท์และประโยค"),
+ write:T("我的作文","My writing","งานเขียนของฉัน"),
+ choose:T("選項會連動，人物與後果保持一致。","Linked choices keep people and consequences consistent.","ตัวเลือกเชื่อมโยงกัน ให้ตัวละครและเหตุการณ์สอดคล้องกัน"),
+ time:T("事情發生在甚麼時候？","When did it happen?","เรื่องเกิดขึ้นเมื่อใด"),
+ person:T("你把心願告訴了誰？","Who did you tell about your wish?","คุณบอกความปรารถนากับใคร"),
+ wish:T("選一個「渴望」動詞","Choose a verb of hope","เลือกคำกริยาแสดงความหวัง"),
+ hope:T("再選一句期待的心聲","Choose another hopeful thought","เลือกความคิดที่เต็มไปด้วยความหวังอีกหนึ่งข้อ"),
+ prep:T("你作了甚麼準備？","How did you prepare?","คุณเตรียมตัวอย่างไร"),
+ event:T("甚麼事令心願落空？","What stopped your wish from coming true?","เกิดอะไรขึ้นที่ทำให้ไม่สมหวัง"),
+ sad:T("結果公布時，你有甚麼感受？","How did you feel about the result?","คุณรู้สึกอย่างไรเมื่อรู้ผล"),
+ low:T("再選一句失落的心聲","Choose another disappointed thought","เลือกความคิดที่ผิดหวังอีกหนึ่งข้อ"),
+ body:T("你的表情或動作是怎樣的？","What did your face or body show?","สีหน้าหรือท่าทางของคุณเป็นอย่างไร"),
+ end:T("最後，你如何面對？","How did you cope in the end?","สุดท้ายคุณรับมืออย่างไร"),
+ previous:T("上一區段","Previous","ย้อนกลับ"),
+ next:T("下一區段","Next","ถัดไป"),
+ reference:T("參考句架：跟隨你的選擇","Model: follows your choices","ตัวอย่างตามตัวเลือกของคุณ"),
+ original:T("自己修改，寫成你的故事","Edit it into your own story","ปรับแก้ให้เป็นเรื่องของคุณเอง"),
+ own:T("自訂作文不會自動翻譯；下方檢查字數及詞語。","Your own edits are not automatically translated. Check length and vocabulary below.","ข้อความที่แก้เองจะไม่แปลอัตโนมัติ ตรวจจำนวนอักษรและคำศัพท์ด้านล่าง"),
+ insert:T("帶入最新句架","Use current model","ใช้ตัวอย่างล่าสุด"),
+ copy:T("複製作文","Copy my writing","คัดลอกงานเขียน"),
+ download:T("下載 TXT","Download TXT","ดาวน์โหลด TXT"),
+ print:T("列印／存為 PDF","Print / Save PDF","พิมพ์ / บันทึก PDF"),
+ reset:T("重新開始","Start again","เริ่มใหม่"),
+ clearAsk:T("要清除本分頁的選擇和作文嗎？請先複製或下載要保留的內容。","Clear this tab's choices and writing? Copy or download anything you wish to keep first.","ล้างตัวเลือกและงานเขียนในแท็บนี้หรือไม่ โปรดคัดลอกหรือดาวน์โหลดสิ่งที่ต้องการเก็บก่อน"),
+ replaceAsk:T("要用最新句架取代你修改過的作文嗎？請先複製或下載要保留的原稿。","Replace your edited writing with the current model? Save your draft first.","แทนงานเขียนที่แก้แล้วด้วยตัวอย่างล่าสุดหรือไม่ โปรดเก็บต้นฉบับก่อน"),
+ privacy:T("不收集姓名，不會上傳作文。本頁只在目前瀏覽器分頁暫存進度；請複製或下載保存。","No names are collected and no writing is uploaded. Progress is stored in this browser tab; copy or download to keep it.","ไม่เก็บชื่อและไม่ส่งงานเขียนขึ้นระบบ บันทึกความคืบหน้าไว้ในแท็บนี้ โปรดคัดลอกหรือดาวน์โหลดเพื่อเก็บไว้"),
+ mismatch:T("故事選項已更新，你修改的原稿仍保留。請核對內容，或按「帶入最新句架」。","Choices changed; your edited draft is preserved. Review it or use the current model.","ตัวเลือกเรื่องเปลี่ยนแล้ว แต่เก็บต้นฉบับที่แก้ไว้ โปรดตรวจเนื้อหาหรือใช้ตัวอย่างล่าสุด"),
+ countRule:T("同一詞重複不加算；長詞不拆開重複計算。","Repeated words count once; longer phrases are not double-counted.","คำซ้ำนับครั้งเดียว และไม่แยกวลียาวมานับซ้ำ"),
+ hopeBank:T("渴望 · 好詞","Hope · Vocabulary","ความหวัง · คำศัพท์"),
+ sadBank:T("失望 · 好詞","Disappointment · Vocabulary","ความผิดหวัง · คำศัพท์"),
+ sentence:T("好句：讀一讀，再改成自己的話","Useful sentences: read and adapt","อ่านประโยคตัวอย่าง แล้วปรับเป็นคำพูดของตน"),
+ usage:T("「望子成龍」多用於父母對孩子的期望。「情緒」是中性詞，本頁以「情緒低落」作一個失望詞組。","The phrase 望子成龍 describes parents' hopes for their children. 情緒 is neutral; 情緒低落 counts as one disappointed phrase here.","望子成龍 ใช้กับความหวังของพ่อแม่ที่มีต่อลูก ส่วน 情緒 เป็นคำกลาง ในหน้านี้นับ 情緒低落 เป็นหนึ่งวลีแสดงความผิดหวัง"),
+ complete:T("三項要求已達標，再讀一次，檢查情節和標點。","All three targets are met. Reread for coherence and punctuation.","ผ่านทั้งสามข้อแล้ว อ่านทวนเพื่อตรวจความสอดคล้องและเครื่องหมายวรรคตอน"),
+ incomplete:T("繼續修改，讓三項要求都亮起綠燈。","Keep editing until all three targets turn green.","แก้ไขต่อจนทั้งสามข้อเป็นสีเขียว"),
+ english:T("中文＋English","Chinese + English","จีน + อังกฤษ"),
+ thai:T("中文＋ไทย","Chinese + Thai","จีน + ไทย"),
+ ready:T("你正在寫的故事","Your current story","เรื่องที่คุณกำลังเขียน"),
+ wordsUsed:T("已用詞語","Words used","คำศัพท์ที่ใช้แล้ว"),
+ noWords:T("尚未找到","None found yet","ยังไม่พบคำ"),
+ opening:T("先寫渴望","First: the wish","เริ่มจากความหวัง"),
+ turning:T("再寫失望","Then: disappointment","ต่อด้วยความผิดหวัง"),
+ coping:T("最後寫感受與面對","Finally: feelings and coping","จบด้วยความรู้สึกและการรับมือ")
+};
+
+const STEPS=[
+ T("選故事","Story","เลือกเรื่อง"),
+ T("時間人物","Setting","เวลาและตัวละคร"),
+ T("渴望準備","Hope","ความหวัง"),
+ T("事情轉折","Setback","เหตุการณ์พลิกผัน"),
+ T("失望感受","Feelings","ความรู้สึก"),
+ T("我的作文","Writing","งานเขียน")
+];
+
+const SENTENCES=[
+ T("我熱切盼望這一天快點到來，連睡覺也想起那個心願。","I eagerly hoped the day would arrive soon, thinking of my wish even at bedtime.","ฉันเฝ้าหวังให้วันนั้นมาถึงเร็ว ๆ แม้ตอนเข้านอนก็ยังคิดถึงความปรารถนา"),
+ T("那是我夢寐以求的機會，所以我滿懷希望，認真作好準備。","It was the opportunity I had dreamed of, so I prepared carefully, full of hope.","นั่นคือโอกาสที่ฉันใฝ่ฝัน ฉันจึงเตรียมตัวอย่างตั้งใจด้วยความหวัง"),
+ T("聽到結果後，我大失所望，眼淚在眼眶裏打轉。","When I heard the result, I was deeply disappointed and tears welled up.","เมื่อได้ยินผล ฉันผิดหวังอย่างมากและน้ำตาคลอ"),
+ T("那個消息像一盆涼水，把我原本的熱情澆熄了。","The news felt like a cold shower that put out my earlier enthusiasm.","ข่าวนั้นเหมือนน้ำเย็นที่ดับความกระตือรือร้นเดิมของฉัน"),
+ T("我悵然若失地坐在一旁，半天也說不出一句話。","I sat to one side with a sense of loss, unable to speak for a while.","ฉันนั่งอยู่ข้าง ๆ ด้วยความรู้สึกสูญเสีย พูดอะไรไม่ออกอยู่พักหนึ่ง"),
+ T("雖然心願落空，我學會了說出感受，也慢慢接受不如意的結果。","Although my wish did not come true, I learned to share my feelings and gradually accept the result.","แม้ไม่สมหวัง ฉันเรียนรู้ที่จะบอกความรู้สึกและค่อย ๆ ยอมรับผลที่ไม่ถูกใจ")
+];
+
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+}[c]));
+const li=()=>S.lang==="th"?2:1;
+const both=a=>`<span class="zh" lang="zh-Hant">${esc(a[0])}</span><small lang="${S.lang==="th"?"th":"en"}">${esc(a[li()])}</small>`;
+const plain=a=>a[0]+"\n"+a[li()];
+
+const vocab=[
+ ...words.hope.map(a=>({a,g:"hope"})),
+ ...words.sad.filter(a=>a[0]!=="情緒").map(a=>({a,g:"sad"})),
+ {a:T("情緒低落","low in spirits","อารมณ์หดหู่"),g:"sad"}
+].sort((a,b)=>b.a[0].length-a.a[0].length);
+
+function hits(text){
+  const found={hope:[],sad:[]},seen=new Set();
+  for(let i=0;i<text.length;){
+    const v=vocab.find(v=>text.startsWith(v.a[0],i));
+    if(v){
+      if(!seen.has(v.a[0])){
+        found[v.g].push(v.a);seen.add(v.a[0]);
+      }
+      i+=v.a[0].length;
+    }else i++;
+  }
+  return found;
+}
+
+function marked(text){
+  let out="";
+  for(let i=0;i<text.length;){
+    const v=vocab.find(v=>text.startsWith(v.a[0],i));
+    if(v){
+      out+=`<mark class="${v.g}">${esc(v.a[0])}</mark>`;
+      i+=v.a[0].length;
+    }else out+=esc(text[i++]);
+  }
+  return out;
+}
+
+function save(){
+  try{sessionStorage.setItem(KEY,JSON.stringify(S));}catch(_){}
+}
+function current(){return compose(S)}
+function modelText(){return current()[0].join("\n\n")}
+function syncModel(){
+  if(!S.dirty){S.base=modelText();S.draft=S.base}
+}
+
+function load(){
+  try{
+    const raw=JSON.parse(sessionStorage.getItem(KEY)||"null");
+    if(raw&&typeof raw==="object"){
+      for(const k of ["story","time","wish","hope","prep","event","sad","low","body","end","step"]){
+        if(Number.isInteger(raw[k]))S[k]=raw[k];
+      }
+      if(typeof raw.person==="string")S.person=raw.person;
+      if(raw.lang==="th")S.lang="th";
+      if(raw.view==="words")S.view="words";
+      for(const k of ["draft","base"]){
+        if(typeof raw[k]==="string")S[k]=raw[k].slice(0,5000);
+      }
+      S.dirty=raw.dirty===true;
+    }
+  }catch(_){}
+  if(!stories[S.story])S.story=0;
+  if(!stories[S.story].roles.includes(S.person)){
+    S.person=stories[S.story].roles[0];
+  }
+  for(const k of ["time","wish","hope","sad","low","body","end"]){
+    if(!choices[k][S[k]])S[k]=0;
+  }
+  if(!stories[S.story].prep[S.prep])S.prep=0;
+  if(!stories[S.story].events[S.event])S.event=0;
+  if(S.step<1||S.step>6)S.step=1;
+  syncModel();
+}
+
+function button(action,text,extra="",cls=""){
+  return `<button type="button" data-act="${action}" ${extra} class="${cls}">${both(text)}</button>`;
+}
+
+function resolved(a){
+  return[0,1,2].map(i=>resolve(a,i,S.person));
+}
+
+function group(title,key,items){
+  const cards=items.map((a,i)=>{
+    const selected=key==="person"
+      ?S.person===stories[S.story].roles[i]
+      :S[key]===i;
+    const value=key==="person"?stories[S.story].roles[i]:i;
+    return `<button type="button" data-act="pick" data-key="${key}" data-val="${value}" aria-pressed="${selected}" class="choice ${selected?"selected":""}"><span class="tick" aria-hidden="true">${selected?"✓":"○"}</span>${both(resolved(a))}</button>`;
+  }).join("");
+  return `<section class="card group"><h3>${both(title)}</h3><div class="choice-grid">${cards}</div></section>`;
+}
+
+function storyCards(){
+  return `<section class="card group"><div class="story-grid">${
+    stories.map((s,i)=>`<button type="button" data-act="pick" data-key="story" data-val="${i}" class="choice story ${S.story===i?"selected":""}" aria-pressed="${S.story===i}"><span class="emoji" aria-hidden="true">${s.icon}</span>${both(s.name)}<div class="subgoal">${both(s.goal)}</div></button>`).join("")
+  }</div></section>`;
+}
+
+function statsHTML(){
+  const n=countHan(S.draft),f=hits(S.draft);
+  const ok=[n>=100&&n<=150,f.hope.length>=2,f.sad.length>=2];
+  const chip=a=>`<span class="word-chip">${both(a)}</span>`;
+  return `<div class="checks">
+    <div class="${ok[0]?"ok":"pending"}">${ok[0]?"✅":"✏️"} ${n} / 100–150<br>${both(U.length)}</div>
+    <div class="${ok[1]?"ok":"pending"}">${ok[1]?"✅":"✏️"} ${f.hope.length} / 2+<br>${both(U.h2)}</div>
+    <div class="${ok[2]?"ok":"pending"}">${ok[2]?"✅":"✏️"} ${f.sad.length} / 2+<br>${both(U.s2)}</div>
+  </div>
+  <p class="note">${both(ok.every(Boolean)?U.complete:U.incomplete)}</p>
+  <h4>🌱 ${both(U.wordsUsed)}</h4>
+  <div class="chips">${[...f.hope,...f.sad].map(chip).join("")||both(U.noWords)}</div>
+  <p class="note">${both(U.countRule)}</p>`;
+}
+
+function essay(){
+  const ps=current(),titles=[U.opening,U.turning,U.coping];
+  return group(U.end,"end",choices.end)+`
+  <section class="card group">
+    <details open>
+      <summary>📖 ${both(U.reference)}</summary>
+      <div class="reference">${
+        ps[0].map((p,i)=>`<div class="paragraph">
+          <h4>${i+1}. ${both(titles[i])}</h4>
+          <p>${marked(p)}</p>
+          <p class="translation" lang="${S.lang==="th"?"th":"en"}">${esc(ps[li()][i])}</p>
+        </div>`).join("")
+      }</div>
+    </details>
+  </section>
+  <section class="card group">
+    <h3>✍️ ${both(U.original)}</h3>
+    <p class="note">${both(U.own)}</p>
+    ${S.dirty&&S.base!==modelText()?`<div class="notice">${both(U.mismatch)}</div>`:""}
+    <div class="actions no-print">${button("insert",U.insert,"","secondary")}</div>
+    <label class="sr-only" for="draft">${both(U.write)}</label>
+    <textarea id="draft" maxlength="5000" spellcheck="false" aria-describedby="draft-help"></textarea>
+    <p id="draft-help" class="note">${both(U.length)}</p>
+    <div id="live" aria-live="polite">${statsHTML()}</div>
+    <div class="actions no-print">
+      ${button("copy",U.copy,"","primary")}
+      ${button("download",U.download,"","secondary")}
+      ${button("print",U.print,"","secondary")}
+    </div>
+  </section>`;
+}
+
+function bank(){
+  const list=(title,arr,icon)=>`
+    <section class="card group">
+      <h2>${icon} ${both(title)}</h2>
+      <div class="word-grid">${
+        arr.map(a=>`<div class="word-tile">${both(a)}</div>`).join("")
+      }</div>
+    </section>`;
+  return list(U.hopeBank,words.hope,"🌱")
+    +list(U.sadBank,words.sad,"🌧️")
+    +`<section class="card group">
+      <p class="note">${both(U.usage)}</p>
+      <h2>✨ ${both(U.sentence)}</h2>
+      ${SENTENCES.map(a=>`<div class="sample">${both(a)}</div>`).join("")}
+      <div class="actions">
+        ${button("view",U.story,'data-view="builder"',"primary")}
+        ${button("write",U.write,"","secondary")}
       </div>
+    </section>`;
+}
 
-      <!-- 三大頁面切換按鈕 -->
-      <div class="flex flex-wrap items-center gap-2">
-        <button id="navTabForm" onclick="switchMainTab('form')"
-          class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-black bg-white text-[#1e3a5f] shadow transition">
-          1️⃣ 劇情選擇關卡
-          <span class="block text-[10px] font-normal">
-            <span class="lang-en">Story Choices</span> <span class="lang-th">เลือกเนื้อเรื่อง</span>
-          </span>
-        </button>
+function stage(){
+  let content="";
+  if(S.step===1)content=storyCards();
+  if(S.step===2){
+    content=group(U.time,"time",choices.time)
+      +group(U.person,"person",stories[S.story].roles.map(k=>roles[k].name));
+  }
+  if(S.step===3){
+    content=group(U.wish,"wish",choices.wish)
+      +group(U.hope,"hope",choices.hope)
+      +group(U.prep,"prep",stories[S.story].prep);
+  }
+  if(S.step===4)content=group(U.event,"event",stories[S.story].events);
+  if(S.step===5){
+    content=group(U.sad,"sad",choices.sad)
+      +group(U.low,"low",choices.low)
+      +group(U.body,"body",choices.body);
+  }
+  if(S.step===6)content=essay();
+  const nav=STEPS.map((a,i)=>button(
+    "step",a,`data-step="${i+1}" ${S.step===i+1?'aria-current="step"':""}`,
+    S.step===i+1?"active":""
+  )).join("");
+  return `<div class="stepbox card">
+    <div class="step-title"><b>🧭 ${S.step} / 6</b>${both(STEPS[S.step-1])}</div>
+    <div class="progress"><i style="width:${S.step/6*100}%"></i></div>
+    <nav class="steps">${nav}</nav>
+  </div>
+  ${content}
+  <div class="actions step-actions">
+    ${S.step>1?button("step",U.previous,`data-step="${S.step-1}"`,"secondary"):""}
+    ${S.step<6?button("step",U.next,`data-step="${S.step+1}"`,"primary"):""}
+  </div>`;
+}
 
-        <button id="navTabMap" onclick="switchMainTab('map')"
-          class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-black bg-white/15 hover:bg-white/25 text-white transition">
-          2️⃣ 專屬寫作腦圖
-          <span class="block text-[10px] font-normal text-teal-100">
-            <span class="lang-en">Writing Mind Map</span> <span class="lang-th">แผนผังความคิด</span>
-          </span>
-        </button>
-
-        <button id="navTabEssay" onclick="switchMainTab('essay')"
-          class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-black bg-white/15 hover:bg-white/25 text-white transition">
-          3️⃣ 五段佳作與技巧
-          <span class="block text-[10px] font-normal text-teal-100">
-            <span class="lang-en">5-Paragraph Essay</span> <span class="lang-th">เรียงความ 5 ย่อหน้า</span>
-          </span>
-        </button>
+function render(){
+  document.title=U.title[0]+" | "+U.title[li()];
+  const st=stories[S.story];
+  document.getElementById("app").innerHTML=`
+  <header>
+    <div class="wrap top">
+      <div>
+        <h1>🌦️ ${both(U.title)}</h1>
+        <p>${both(U.subtitle)}</p>
+      </div>
+      <div class="languages">
+        ${button("lang",U.english,'data-lang="en"',S.lang==="en"?"active":"")}
+        ${button("lang",U.thai,'data-lang="th"',S.lang==="th"?"active":"")}
       </div>
     </div>
   </header>
-
-  <main class="max-w-6xl mx-auto px-4 mt-4 space-y-4">
-
-    <!-- ==================== 頂部控制列：零打字點名 ＋ 三語切換 ＋ 蝴蝶效應連鎖追蹤條 ==================== -->
-    <section class="edu-card p-4 space-y-3.5 no-print">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-3.5 items-center">
-        <!-- 零打字點選學生姓名（6N 班一鍵點名） -->
-        <div class="lg:col-span-7 space-y-1.5">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <span class="text-xs sm:text-sm font-black text-[#1e3a5f]">
-              🧑‍🎓 點選你的名字（零打字點名）
-              <span class="lang-en text-blue-700 font-normal">｜Tap Your Name</span>
-              <span class="lang-th text-teal-700 font-normal">｜กดเลือกชื่อของเธอ</span>
-            </span>
-            <span class="text-xs font-bold bg-amber-100 text-amber-900 px-2.5 py-0.5 rounded-full">
-              班別：6N（非華語精簡版：不少於110字）
-              <span class="lang-en font-normal"> | NCS 110+ chars</span>
-              <span class="lang-th font-normal"> | 110+ ตัวอักษร</span>
-            </span>
-          </div>
-
-          <div id="studentButtonsRow" class="flex flex-wrap items-center gap-1.5"></div>
-        </div>
-
-        <!-- 四模式語言切換器（繁中・英文・泰文） -->
-        <div class="lg:col-span-5 bg-slate-50 p-3 rounded-xl border border-slate-200">
-          <div class="text-xs font-bold text-slate-700 mb-1.5">
-            🌐 輔助語言顯示模式
-            <span class="lang-en text-blue-700 font-normal">｜Language Display</span>
-            <span class="lang-th text-teal-700 font-normal">｜เลือกภาษาช่วยเหลือ</span>
-          </div>
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
-            <button id="langModeAll" onclick="setLangMode('all')" class="px-2 py-1.5 rounded-lg text-xs font-bold bg-[#1e3a5f] text-white shadow-sm">
-              三語全開
-            </button>
-            <button id="langModeEn" onclick="setLangMode('en')" class="px-2 py-1.5 rounded-lg text-xs font-bold bg-white border border-slate-300 text-slate-700 hover:bg-blue-50">
-              🇬🇧 繁中+英文
-            </button>
-            <button id="langModeTh" onclick="setLangMode('th')" class="px-2 py-1.5 rounded-lg text-xs font-bold bg-white border border-slate-300 text-slate-700 hover:bg-teal-50">
-              🇹🇭 繁中+泰文
-            </button>
-            <button id="langModeZh" onclick="setLangMode('zh')" class="px-2 py-1.5 rounded-lg text-xs font-bold bg-white border border-slate-300 text-slate-700 hover:bg-slate-100">
-              純繁體中文
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <!-- 🦋 蝴蝶效應連鎖追蹤條 -->
-      <div class="pt-2.5 border-t border-slate-100">
-        <div class="flex flex-wrap items-center gap-2 text-xs">
-          <span class="font-black text-teal-900 bg-teal-100 px-2.5 py-1 rounded-lg flex items-center gap-1">
-            🦋 蝴蝶效應連鎖鎖定
-            <span class="lang-en font-normal">(Chain Tracker)</span>
-            <span class="lang-th font-normal">(เชื่อมโยงเนื้อเรื่อง)</span>：
-          </span>
-          <div id="butterflyChainTracker" class="flex flex-wrap items-center gap-1.5"></div>
-        </div>
+  <main class="wrap">
+    <section class="hero card">
+      <h2>✨ ${both(U.task)}</h2>
+      <div class="targets">
+        <div>📝 ${both(U.length)}</div>
+        <div>🌱 ${both(U.h2)}</div>
+        <div>🌧️ ${both(U.s2)}</div>
       </div>
     </section>
-
-    <!-- ==================== 分頁 1：六關卡純點擊蝴蝶效應選擇遊戲 ==================== -->
-    <section id="viewForm" class="space-y-4">
-      <!-- 審題提示與六關卡導航 -->
-      <div class="edu-card p-4 sm:p-5 border-l-8 border-l-teal-600">
-        <div class="flex flex-wrap items-start justify-between gap-3">
-          <div>
-            <span class="inline-block text-xs font-bold bg-teal-100 text-teal-900 px-2.5 py-0.5 rounded-md mb-1">
-              📝 題目：請以《兒時記趣》為題，記述一件兒時發生的趣事。（20個主線・每題6個選項・零打字）
-            </span>
-            <p class="text-xs text-blue-800 lang-en">
-              🇬🇧 Topic: Write about a funny childhood memory. Tap cards to choose — later options automatically adapt to your story &amp; character!
-            </p>
-            <p class="text-xs text-teal-800 lang-th">
-              🇹🇭 หัวข้อ: เล่าเรื่องสนุกในวัยเด็ก กดเลือกการ์ดในแต่ละด่าน ตัวเลือกในด่านถัดไปจะเปลี่ยนตามเรื่องและตัวละครที่เธอเลือก!
-            </p>
-          </div>
-        </div>
-
-        <!-- 進度條與 6 關卡按鈕 -->
-        <div class="mt-3 pt-3 border-t border-slate-100">
-          <div class="flex items-center justify-between text-xs font-bold text-slate-600 mb-1.5">
-            <span id="progressStepText">第 1 關 / 共 6 關：選擇兒時趣事主線（20選1）</span>
-            <span id="progressPercentText">進度 17%</span>
-          </div>
-          <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
-            <div id="progressBarFill" class="h-full bg-gradient-to-r from-teal-500 to-blue-600 transition-all duration-300" style="width: 17%;"></div>
-          </div>
-
-          <div class="grid grid-cols-2 sm:grid-cols-6 gap-1.5 mt-3">
-            <button onclick="goStep(1)" id="stepBtn1" class="py-2 px-2 rounded-xl text-xs font-bold text-left border transition">
-              <div>1. 選趣事主線</div>
-              <div class="text-[10px] font-normal opacity-85">
-                <span class="lang-en">20 Stories</span> <span class="lang-th">20 เรื่อง</span>
-              </div>
-            </button>
-            <button onclick="goStep(2)" id="stepBtn2" class="py-2 px-2 rounded-xl text-xs font-bold text-left border transition">
-              <div>2. 四素背景</div>
-              <div class="text-[10px] font-normal opacity-85">
-                <span class="lang-en">Background</span> <span class="lang-th">ฉากหลัง</span>
-              </div>
-            </button>
-            <button onclick="goStep(3)" id="stepBtn3" class="py-2 px-2 rounded-xl text-xs font-bold text-left border transition">
-              <div>3. 片段(一)</div>
-              <div class="text-[10px] font-normal opacity-85">
-                <span class="lang-en">Fun Part 1</span> <span class="lang-th">ตอนที่ 1</span>
-              </div>
-            </button>
-            <button onclick="goStep(4)" id="stepBtn4" class="py-2 px-2 rounded-xl text-xs font-bold text-left border transition">
-              <div>4. 片段(二)</div>
-              <div class="text-[10px] font-normal opacity-85">
-                <span class="lang-en">Twist Part 2</span> <span class="lang-th">ตอนที่ 2</span>
-              </div>
-            </button>
-            <button onclick="goStep(5)" id="stepBtn5" class="py-2 px-2 rounded-xl text-xs font-bold text-left border transition">
-              <div>5. 總結感受</div>
-              <div class="text-[10px] font-normal opacity-85">
-                <span class="lang-en">Conclusion</span> <span class="lang-th">สรุปความรู้สึก</span>
-              </div>
-            </button>
-            <button onclick="goStep(6)" id="stepBtn6" class="py-2 px-2 rounded-xl text-xs font-bold text-left border transition">
-              <div>6. 倒敍引子</div>
-              <div class="text-[10px] font-normal opacity-85">
-                <span class="lang-en">Flashback</span> <span class="lang-th">คำนำย้อนอดีต</span>
-              </div>
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <!-- 動態關卡選項卡片區 -->
-      <div id="stepBodyContainer" class="space-y-4"></div>
-
-      <!-- 底部上下關卡導航 -->
-      <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
-        <button id="btnPrevStep" onclick="changeStep(-1)"
-          class="px-5 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-sm font-bold text-slate-700 shadow-sm transition">
-          ← 上一關
-          <span class="lang-en text-xs font-normal text-blue-700">Prev</span>
-          <span class="lang-th text-xs font-normal text-teal-700">ย้อนกลับ</span>
-        </button>
-
-        <div class="flex flex-wrap items-center gap-2.5">
-          <button onclick="switchMainTab('map')"
-            class="px-4 py-2.5 rounded-xl border-2 border-teal-600 bg-teal-50 hover:bg-teal-100 text-sm font-bold text-teal-900 transition">
-            🗺️ 預覽寫作腦圖
-            <span class="lang-en text-xs font-normal">Mind Map</span>
-            <span class="lang-th text-xs font-normal">ดูแผนผัง</span>
-          </button>
-          <button id="btnNextStep" onclick="changeStep(1)"
-            class="px-6 py-2.5 rounded-xl bg-[#1e3a5f] hover:bg-[#152a45] text-white text-sm font-bold shadow-md transition">
-            下一關 →
-            <span class="lang-en text-xs font-normal text-blue-200">Next</span>
-            <span class="lang-th text-xs font-normal text-teal-200">ด่านถัดไป</span>
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== 分頁 2：視覺化《兒時記趣》寫作腦圖 ==================== -->
-    <section id="viewMap" class="hidden space-y-4">
-      <div class="edu-card p-4 bg-gradient-to-r from-teal-900 to-[#1e3a5f] text-white flex flex-wrap items-center justify-between gap-3 no-print">
-        <div>
-          <h2 class="text-base sm:text-lg font-black">
-            🗺️ 你的專屬《兒時記趣》三語寫作腦圖已自動生成！
-          </h2>
-          <p class="text-xs text-teal-100">
-            <span class="lang-en">🇬🇧 Your 5-paragraph mind map is linked with zero contradictions.</span>
-            <span class="lang-th ml-2">🇹🇭 แผนผังความคิดเชื่อมโยงสอดคล้องกันทั้ง 5 ย่อหน้า</span>
-          </p>
-        </div>
-        <div class="flex flex-wrap items-center gap-2">
-          <button onclick="switchMainTab('form')" class="px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-bold">
-            ← 返回重選 <span class="lang-en font-normal">(Edit)</span> <span class="lang-th font-normal">(แก้ไข)</span>
-          </button>
-          <button onclick="switchMainTab('essay')" class="px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-900 text-xs font-bold shadow">
-            ✍️ 查看五段佳作 <span class="lang-en font-normal">(Essay)</span> <span class="lang-th font-normal">(ดูเรียงความ)</span> →
-          </button>
-          <button onclick="window.print()" class="px-3.5 py-2 rounded-xl bg-white text-[#1e3a5f] hover:bg-teal-50 text-xs font-bold shadow">
-            🖨️ 列印 <span class="lang-en font-normal">(Print)</span> <span class="lang-th font-normal">(พิมพ์)</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- 還原九龍靈光小學《六年級〈兒時記趣〉寫作腦圖》雙欄工作紙版面 -->
-      <div class="edu-card p-5 sm:p-6 border-2 border-[#1e3a5f]">
-        <div class="flex flex-wrap items-center justify-between border-b-2 border-[#1e3a5f] pb-3 mb-5 gap-2">
-          <div>
-            <div class="text-xs font-bold text-teal-800">
-              九龍靈光小學｜六年級中文科寫作（三）
-              <span class="lang-en">｜Kowloon Emmanuel Primary School G6 Writing (3)</span>
-              <span class="lang-th">｜โรงเรียนประถมเกาลูนเอ็มมานูเอล ป.6</span>
-            </div>
-            <h2 class="text-xl font-black text-[#1e3a5f] mt-0.5">
-              六年級《兒時記趣》寫作腦圖
-              <span class="lang-en text-sm font-semibold text-blue-700 ml-1">(Childhood Fun Mind Map)</span>
-            </h2>
-          </div>
-          <div class="flex flex-wrap items-center gap-4 text-sm font-bold text-slate-800 bg-slate-100 px-4 py-2 rounded-xl">
-            <span>班別 <span class="lang-en text-xs font-normal">(Class)</span>：<u id="mapClassText" class="px-1.5 text-teal-800">6N</u></span>
-            <span>姓名 <span class="lang-en text-xs font-normal">(Name)</span>：<u id="mapNameText" class="px-2 text-teal-800">陳樂言</u></span>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
-          <!-- 左側：1.引子 + 中心題目 + 5.總結段 -->
-          <div class="lg:col-span-5 flex flex-col justify-between gap-4">
-            <!-- 1. 引子（倒敍法：物 → 事 → 情） -->
-            <div class="rounded-2xl border-2 border-emerald-600 bg-emerald-50/60 p-4">
-              <div class="flex items-center justify-between mb-2.5">
-                <span class="px-3 py-1 rounded-full bg-emerald-600 text-white text-xs font-black">
-                  1. 引子（倒敍法：物 → 事 → 情）
-                </span>
-                <span class="text-xs font-bold text-emerald-900">第一段 <span class="lang-en">(Para 1)</span></span>
-              </div>
-              <div class="space-y-2 text-xs">
-                <div class="bg-white rounded-xl p-2.5 border border-emerald-200">
-                  <div class="font-bold text-emerald-800">
-                    ① 物 <span class="lang-en font-normal text-blue-700">Object</span> <span class="lang-th font-normal text-teal-700">สิ่งของ</span>
-                  </div>
-                  <div id="mapBoxObj" class="mt-1"></div>
-                </div>
-                <div class="bg-white rounded-xl p-2.5 border border-emerald-200">
-                  <div class="font-bold text-emerald-800">
-                    ② 事 <span class="lang-en font-normal text-blue-700">Event</span> <span class="lang-th font-normal text-teal-700">เหตุการณ์</span>
-                  </div>
-                  <div id="mapBoxEvent" class="mt-1"></div>
-                </div>
-                <div class="bg-white rounded-xl p-2.5 border border-emerald-200">
-                  <div class="font-bold text-emerald-800">
-                    ③ 情 <span class="lang-en font-normal text-blue-700">Feeling</span> <span class="lang-th font-normal text-teal-700">ความรู้สึก</span>
-                  </div>
-                  <div id="mapBoxFeeling" class="mt-1"></div>
-                </div>
-              </div>
-            </div>
-
-            <!-- 中心核心圓框：《兒時記趣》 -->
-            <div class="rounded-2xl border-4 border-amber-500 bg-gradient-to-br from-amber-50 to-orange-50 p-4 text-center shadow-sm">
-              <div class="text-xs font-bold text-amber-800">中心題目 <span class="lang-en">(Essay Topic)</span> <span class="lang-th">(หัวข้อเรื่อง)</span></div>
-              <div class="text-2xl font-black text-[#1e3a5f] my-1">《兒時記趣》</div>
-              <div class="text-xs text-blue-800 lang-en">🇬🇧 Childhood Fun Memories</div>
-              <div class="text-xs text-teal-800 lang-th">🇹🇭 เรื่องสนุกในวัยเด็ก</div>
-              <div id="mapStoryTag" class="mt-2 inline-block px-3 py-1 rounded-full bg-amber-200/80 text-amber-950 text-xs font-bold"></div>
-            </div>
-
-            <!-- 5. 總結段（個人感受／道理反思／期盼） -->
-            <div class="rounded-2xl border-2 border-purple-600 bg-purple-50/60 p-4">
-              <div class="flex items-center justify-between mb-2.5">
-                <span class="px-3 py-1 rounded-full bg-purple-600 text-white text-xs font-black">
-                  5. 總結段（感受／反思／期盼）
-                </span>
-                <span class="text-xs font-bold text-purple-900">第五段 <span class="lang-en">(Para 5)</span></span>
-              </div>
-              <div class="space-y-2 text-xs">
-                <div class="bg-white rounded-xl p-2.5 border border-purple-200">
-                  <div class="font-bold text-purple-800">
-                    感受反思 <span class="lang-en font-normal text-blue-700">Reflection</span> <span class="lang-th font-normal text-teal-700">ข้อคิดและความรู้สึก</span>
-                  </div>
-                  <div id="mapBoxMoral" class="mt-1"></div>
-                </div>
-                <div class="bg-white rounded-xl p-2.5 border border-purple-200">
-                  <div class="font-bold text-purple-800">
-                    童心期盼 <span class="lang-en font-normal text-blue-700">Wish/Hope</span> <span class="lang-th font-normal text-teal-700">ความปรารถนา</span>
-                  </div>
-                  <div id="mapBoxFuture" class="mt-1"></div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- 右側：2.過渡/背景段 + 3.片段(一) + 4.片段(二) -->
-          <div class="lg:col-span-7 flex flex-col justify-between gap-4">
-            <!-- 2. 過渡／背景段（四素句） -->
-            <div class="rounded-2xl border-2 border-sky-600 bg-sky-50/60 p-4">
-              <div class="flex items-center justify-between mb-2.5">
-                <span class="px-3 py-1 rounded-full bg-sky-600 text-white text-xs font-black">
-                  2. 過渡／背景段（四素句：時・人・地・事）
-                </span>
-                <span class="text-xs font-bold text-sky-900">第二段 <span class="lang-en">(Para 2)</span></span>
-              </div>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
-                <div class="bg-white rounded-xl p-2.5 border border-sky-200">
-                  <div class="font-bold text-sky-800">⏰ 時 <span class="lang-en font-normal text-blue-700">Time</span> <span class="lang-th font-normal text-teal-700">เวลา</span></div>
-                  <div id="mapBoxTime" class="mt-1"></div>
-                </div>
-                <div class="bg-white rounded-xl p-2.5 border border-sky-200">
-                  <div class="font-bold text-sky-800">👨‍👩‍👧 人 <span class="lang-en font-normal text-blue-700">People</span> <span class="lang-th font-normal text-teal-700">บุคคล</span></div>
-                  <div id="mapBoxWho" class="mt-1"></div>
-                </div>
-                <div class="bg-white rounded-xl p-2.5 border border-sky-200">
-                  <div class="font-bold text-sky-800">🏠 地 <span class="lang-en font-normal text-blue-700">Place</span> <span class="lang-th font-normal text-teal-700">สถานที่</span></div>
-                  <div id="mapBoxPlace" class="mt-1"></div>
-                </div>
-                <div class="bg-white rounded-xl p-2.5 border border-sky-200">
-                  <div class="font-bold text-sky-800">💡 事（起因） <span class="lang-en font-normal text-blue-700">Cause</span> <span class="lang-th font-normal text-teal-700">สาเหตุ</span></div>
-                  <div id="mapBoxCause" class="mt-1"></div>
-                </div>
-              </div>
-            </div>
-
-            <!-- 3. 片段(一) -->
-            <div class="rounded-2xl border-2 border-amber-600 bg-amber-50/60 p-4">
-              <div class="flex items-center justify-between mb-2.5">
-                <span class="px-3 py-1 rounded-full bg-amber-600 text-white text-xs font-black">
-                  3. 片段(一)：起因與好玩過程 😊
-                </span>
-                <span class="text-xs font-bold text-amber-900">第三段 <span class="lang-en">(Para 3)</span></span>
-              </div>
-              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
-                <div class="bg-white rounded-xl p-2.5 border border-amber-200">
-                  <div class="font-bold text-amber-900">🏃 趣味動作 <span class="lang-en font-normal text-blue-700">Action</span></div>
-                  <div id="mapBoxP1Action" class="mt-1"></div>
-                </div>
-                <div class="bg-white rounded-xl p-2.5 border border-amber-200">
-                  <div class="font-bold text-amber-900">💬 反應對話 <span class="lang-en font-normal text-blue-700">Dialogue</span></div>
-                  <div id="mapBoxP1Warn" class="mt-1"></div>
-                </div>
-                <div class="bg-white rounded-xl p-2.5 border border-amber-200">
-                  <div class="font-bold text-amber-900">💭 心理獨白 <span class="lang-en font-normal text-blue-700">Thought</span></div>
-                  <div id="mapBoxP1Thought" class="mt-1"></div>
-                </div>
-              </div>
-            </div>
-
-            <!-- 4. 片段(二) -->
-            <div class="rounded-2xl border-2 border-rose-600 bg-rose-50/60 p-4">
-              <div class="flex items-center justify-between mb-2.5">
-                <span class="px-3 py-1 rounded-full bg-rose-600 text-white text-xs font-black">
-                  4. 片段(二)：高潮轉折與歡笑結局 😂
-                </span>
-                <span class="text-xs font-bold text-rose-900">第四段 <span class="lang-en">(Para 4)</span></span>
-              </div>
-              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
-                <div class="bg-white rounded-xl p-2.5 border border-rose-200">
-                  <div class="font-bold text-rose-900">💥 趣事高潮 <span class="lang-en font-normal text-blue-700">Twist</span></div>
-                  <div id="mapBoxP2Twist" class="mt-1"></div>
-                </div>
-                <div class="bg-white rounded-xl p-2.5 border border-rose-200">
-                  <div class="font-bold text-rose-900">😆 五官動作 <span class="lang-en font-normal text-blue-700">Reaction</span></div>
-                  <div id="mapBoxP2Reaction" class="mt-1"></div>
-                </div>
-                <div class="bg-white rounded-xl p-2.5 border border-rose-200">
-                  <div class="font-bold text-rose-900">🎉 歡笑結局 <span class="lang-en font-normal text-blue-700">Ending</span></div>
-                  <div id="mapBoxP2Ending" class="mt-1"></div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== 分頁 3：五段式範文與課堂寫作技巧透視 ==================== -->
-    <section id="viewEssay" class="hidden space-y-4">
-      <div class="edu-card p-5">
-        <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-200">
-          <div>
-            <h2 class="text-lg sm:text-xl font-black text-[#1e3a5f]">
-              ✍️ 《兒時記趣》五段式精簡佳作（非華語 110–155 字・三語對照）
-            </h2>
-            <p class="text-xs text-slate-600 mt-0.5">
-              自動串連你的所有劇情分支，簡潔易抄寫、首尾呼應！
-              <span class="lang-en text-blue-700">｜Concise 5-Paragraph Essay (NCS Target: 110+ chars)</span>
-              <span class="lang-th text-teal-700">｜เรียงความ 5 ย่อหน้าแบบกระชับ</span>
-            </p>
-          </div>
-
-          <div class="flex flex-wrap items-center gap-2">
-            <span id="essayWordCount" class="px-3 py-1.5 rounded-full bg-emerald-100 text-emerald-900 text-xs font-black">
-              字數：130 字（已達非華語 110 字要求 ✅）
-            </span>
-
-            <button id="toggleSkillsBtn" onclick="toggleSkillsHighlight()"
-              class="px-3.5 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 border border-amber-400 text-amber-950 text-xs font-bold transition">
-              🎨 寫作技巧彩色標記：開啟
-            </button>
-
-            <button onclick="copyFullEssay()"
-              class="px-3.5 py-1.5 rounded-xl bg-[#1e3a5f] hover:bg-[#152a45] text-white text-xs font-bold shadow transition">
-              📋 一鍵複製 <span class="lang-en font-normal">(Copy)</span> <span class="lang-th font-normal">(คัดลอก)</span>
-            </button>
-          </div>
-        </div>
-
-        <div id="copyAlertBox" class="hidden mt-3 p-2.5 rounded-xl bg-emerald-600 text-white text-xs font-bold text-center">
-          ✅ 已成功複製《兒時記趣》三語寫作腦圖與五段佳作！(Copied to clipboard! / คัดลอกสำเร็จ!)
-        </div>
-
-        <!-- 課堂寫作技巧圖例 -->
-        <div id="skillsLegendBar" class="mt-4 p-3 rounded-xl bg-slate-50 border border-slate-200 flex flex-wrap items-center gap-2 text-xs">
-          <span class="font-bold text-slate-700 mr-1">📚 寫作技巧圖例 <span class="lang-en font-normal">(Writing Skills)</span>：</span>
-          <span class="px-2 py-0.5 rounded bg-red-100 text-red-900 border-b-2 border-red-500 font-bold">描述 <span class="lang-en font-normal">Desc</span></span>
-          <span class="px-2 py-0.5 rounded bg-green-100 text-green-900 border-b-2 border-green-500 font-bold">人物反應—情感 <span class="lang-en font-normal">Emotion</span></span>
-          <span class="px-2 py-0.5 rounded bg-cyan-100 text-cyan-900 border-b-2 border-cyan-500 font-bold">人物反應—動作 <span class="lang-en font-normal">Action</span></span>
-          <span class="px-2 py-0.5 rounded bg-yellow-100 text-yellow-900 border-b-2 border-yellow-500 font-bold">人物反應—五官 <span class="lang-en font-normal">Face</span></span>
-          <span class="px-2 py-0.5 rounded bg-fuchsia-100 text-fuchsia-900 border-b-2 border-fuchsia-500 font-bold">心理獨白 <span class="lang-en font-normal">Thought</span></span>
-          <span class="px-2 py-0.5 rounded bg-orange-100 text-orange-900 border-b-2 border-orange-500 font-bold">道理反思 <span class="lang-en font-normal">Reflection</span></span>
-        </div>
-
-        <!-- 五段文章容器 -->
-        <div id="essayParagraphsContainer" class="mt-4 space-y-4 skills-on"></div>
-      </div>
-    </section>
-
+    <nav class="tabs">
+      ${button("view",U.story,'data-view="builder"',S.view==="builder"&&S.step!==6?"active":"")}
+      ${button("view",U.bank,'data-view="words"',S.view==="words"?"active":"")}
+      ${button("write",U.write,"",S.view==="builder"&&S.step===6?"active":"")}
+    </nav>
+    <div class="layout">
+      <article>${S.view==="words"?bank():stage()}</article>
+      <aside>
+        <section class="card group">
+          <h3>🧩 ${both(U.ready)}</h3>
+          <div class="summary-icon">${st.icon}</div>
+          <h3>${both(st.name)}</h3>
+          <div class="sample">${both(roles[S.person].name)}</div>
+          <div class="sample">${both(resolved(st.events[S.event]))}</div>
+          <p class="note">${both(U.choose)}</p>
+          ${button("reset",U.reset,"","secondary")}
+        </section>
+        <p class="privacy">🔒 ${both(U.privacy)}</p>
+      </aside>
+    </div>
+    <footer>🌈 ${both(U.subtitle)}</footer>
   </main>
+  <div id="toast" role="status" class="toast" hidden></div>`;
+  if(S.view==="builder"&&S.step===6){
+    document.getElementById("draft").value=S.draft;
+  }
+}
 
-  <!-- ==================== 零打字・20故事真蝴蝶效應分支引擎（繁中・英文・泰文） ==================== -->
-  <script>
-    // =========================================================================
-    // 1. 學生名單預設按鈕（6N 班零打字點名）
-    // =========================================================================
-    const STUDENTS_LIST = [
-      { name: '陳樂言', cls: '6N' },
-      { name: '李子謙', cls: '6N' },
-      { name: '黃心怡', cls: '6N' },
-      { name: '張家豪', cls: '6N' },
-      { name: '林恩希', cls: '6N' },
-      { name: '何俊熙', cls: '6N' }
-    ];
-
-    // =========================================================================
-    // 2. 六大人物角色（蝴蝶效應核心：第2關鎖定後，第3至6關全部同步稱謂！）
-    // =========================================================================
-    const ROLES = [
-      {
-        key: 'cousin',
-        tag: '角色：表弟 (Cousin)',
-        zh: '表弟',
-        en: 'my cousin',
-        th: 'ลูกพี่ลูกน้อง'
-      },
-      {
-        key: 'sister',
-        tag: '角色：妹妹 (Sister)',
-        zh: '妹妹',
-        en: 'my younger sister',
-        th: 'น้องสาว'
-      },
-      {
-        key: 'dad',
-        tag: '角色：爸爸 (Dad)',
-        zh: '爸爸',
-        en: 'Dad',
-        th: 'คุณพ่อ'
-      },
-      {
-        key: 'mom',
-        tag: '角色：媽媽 (Mom)',
-        zh: '媽媽',
-        en: 'Mom',
-        th: 'คุณแม่'
-      },
-      {
-        key: 'grandparents',
-        tag: '角色：爺爺奶奶 (Grandparents)',
-        zh: '爺爺奶奶',
-        en: 'Grandpa and Grandma',
-        th: 'คุณปู่คุณย่า'
-      },
-      {
-        key: 'friend',
-        tag: '角色：好朋友 (Best Friend)',
-        zh: '好朋友',
-        en: 'my best friend',
-        th: 'เพื่อนสนิท'
-      }
-    ];
-
-    // =========================================================================
-    // 3. 20 個兒時記趣故事主線（第 1 關 20 選 1）
-    //    每個故事皆附：繁中/英文/泰文標題、簡介、核心物件、核心動作、高潮事件、場景類型
-    // =========================================================================
-    const STORY_BRANCHES = [
-      {
-        id: 'mud_paddy', icon: '🌾', tag: '水田泥人', placeType: 'outdoor', defaultRole: 'cousin',
-        title: { zh: '1. 掉進水田變泥人', en: '1. Fell into a paddy field, became a mud man', th: '1. ตกทุ่งนากลายเป็นมนุษย์โคลน' },
-        desc: { zh: '在鄉下田野玩耍，不小心滑進水田變成小泥人。', en: 'Slipped into a muddy paddy field while playing in the countryside.', th: 'เล่นในทุ่งนาแล้วลื่นตกลงไปเปื้อนโคลนทั้งตัว' },
-        obj: { zh: '畫冊裡的泥人照片', en: 'the mud-man photo in the album', th: 'รูปมนุษย์โคลนในอัลบั้ม' },
-        act: { zh: '在田野追逐打野戰', en: 'chasing and playing in the field', th: 'วิ่งไล่จับกันกลางทุ่งนา' },
-        twist: { zh: '腳下一滑掉進水田變成泥人', en: 'slipped into the paddy field and became a mud man', th: 'ลื่นตกทุ่งนาจนตัวเปื้อนโคลนไปหมด' }
-      },
-      {
-        id: 'paper_wings', icon: '🪽', tag: '紙做翅膀', placeType: 'park', defaultRole: 'sister',
-        title: { zh: '2. 用紙做翅膀想飛', en: '2. Made paper wings to fly', th: '2. ทำปีกกระดาษอยากบินได้' },
-        desc: { zh: '把紙翅膀綁在背上，一邊跑一邊大喊要飛上天。', en: 'Tied paper wings on my back and ran around shouting to fly.', th: 'ผูกปีกกระดาษไว้ข้างหลังแล้ววิ่งตะโกนว่าจะบิน' },
-        obj: { zh: '一對摺皺的紙翅膀', en: 'a pair of crumpled paper wings', th: 'ปีกกระดาษยับๆ หนึ่งคู่' },
-        act: { zh: '背着紙翅膀拍手助跑', en: 'flapping paper wings and running', th: 'สะพายปีกกระดาษแล้ววิ่งกางแขน' },
-        twist: { zh: '飛不起來反倒摔進草坪', en: 'couldn’t fly and tumbled onto the grass', th: 'บินไม่ขึ้นแถมล้มกลิ้งลงบนสนามหญ้า' }
-      },
-      {
-        id: 'plant_soda', icon: '🌸', tag: '澆汽水種花', placeType: 'garden', defaultRole: 'sister',
-        title: { zh: '3. 採花種土澆飲料', en: '3. Planted flowers & watered with soda', th: '3. เก็บดอกไม้มาปลูกแล้วรดด้วยน้ำอัดลม' },
-        desc: { zh: '把採來的花插進土裡，還餵它喝汽水吃餅乾。', en: 'Planted picked flowers in soil and fed them soda and biscuits.', th: 'นำดอกไม้มาปักดินแล้วรดน้ำอัดลมกับให้กินบิสกิต' },
-        obj: { zh: '窗台上的小花盆', en: 'the small flowerpot on the sill', th: 'กระถางดอกไม้เล็กๆ ริมหน้าต่าง' },
-        act: { zh: '把花插進土裡澆汽水', en: 'planting flowers and pouring soda', th: 'ปักดอกไม้ลงดินแล้วเทน้ำอัดลมรด' },
-        twist: { zh: '沒長出花反倒引來一群螞蟻', en: 'no flowers grew, only a swarm of ants came', th: 'ดอกไม้ไม่โตแต่กลับเรียกมดมาเต็มเลย' }
-      },
-      {
-        id: 'sun_jelly', icon: '🍮', tag: '果凍裡的太陽', placeType: 'home', defaultRole: 'sister',
-        title: { zh: '4. 果凍裡掉進太陽', en: '4. Thought the sun fell into the jelly', th: '4. นึกว่าพระอาทิตย์ตกในเยลลี่' },
-        desc: { zh: '盯着有圓形黃色果肉的果凍，以為太陽掉進去了。', en: 'Stared at yellow fruit jelly and thought the sun fell inside.', th: 'จ้องเยลลี่สีเหลืองกลมๆ แล้วคิดว่าพระอาทิตย์ตกลงไป' },
-        obj: { zh: '杯子裡的黃色果凍', en: 'the yellow fruit jelly in a cup', th: 'เยลลี่ผลไม้สีเหลืองในถ้วย' },
-        act: { zh: '舉着果凍對着陽光看', en: 'holding the jelly up to the sunlight', th: 'ชูเยลลี่ส่องดูกับแสงแดด' },
-        twist: { zh: '捨不得吃卻手滑把果凍掉地上', en: 'refused to eat it, then dropped it on the floor', th: 'เสียดายไม่กล้ากินแต่ดันทำหลุดมือตกพื้น' }
-      },
-      {
-        id: 'skip_stones', icon: '🪨', tag: '池塘打水漂', placeType: 'park', defaultRole: 'dad',
-        title: { zh: '5. 公園池塘打水漂', en: '5. Skipping stones at the park pond', th: '5. ขว้างหินกระเด้งน้ำที่สระสวนสาธารณะ' },
-        desc: { zh: '在池塘邊比賽用扁石子打水漂，水花濺了一身。', en: 'Competed in skipping flat stones across the pond.', th: 'แข่งกันขว้างหินแบนๆ ให้กระเด้งบนผิวน้ำ' },
-        obj: { zh: '那塊扁平的小石子', en: 'that flat little pebble', th: 'ก้อนหินแบนๆ ก้อนนั้น' },
-        act: { zh: '彎腰用力朝水面丟石子', en: 'bending down to throw flat stones', th: 'ก้มตัวขว้างก้อนหินลงน้ำอย่างแรง' },
-        twist: { zh: '石子沒跳反倒濺了滿臉水花', en: 'the stone sank and splashed water all over my face', th: 'หินไม่กระเด้งแต่ดันกระเด็นน้ำใส่หน้าเต็มๆ' }
-      },
-      {
-        id: 'pick_stars', icon: '⭐', tag: '摘星星項鍊', placeType: 'outdoor', defaultRole: 'grandparents',
-        title: { zh: '6. 幻想摘星星做項鍊', en: '6. Wanted to pick stars for a necklace', th: '6. จินตนาการอยากเด็ดดาวมาทำสร้อยคอ' },
-        desc: { zh: '夜晚望着星空發呆，搬梯子想摘星星做成項鍊。', en: 'Stared at the night sky and tried to catch stars for a necklace.', th: 'มองท้องฟ้ายามค่ำคืนแล้วอยากเด็ดดาวมาทำสร้อยคอ' },
-        obj: { zh: '夜空中閃亮的星星', en: 'the shining stars in the night sky', th: 'ดวงดาวที่ส่องแสงบนท้องฟ้า' },
-        act: { zh: '踮起腳尖伸手抓星星', en: 'standing on tiptoe to grab the stars', th: 'เขย่งปลายเท้าเอื้อมมือคว้าดวงดาว' },
-        twist: { zh: '跳了半天只抓到一隻飛蛾', en: 'jumped hard and only caught a moth', th: 'กระโดดตั้งนานกลับจับได้แค่ผีเสื้อกลางคืน' }
-      },
-      {
-        id: 'high_heels', icon: '👗', tag: '偷穿高跟鞋', placeType: 'home', defaultRole: 'mom',
-        title: { zh: '7. 偷穿大人高跟鞋', en: '7. Secretly wore adult high heels', th: '7. แอบใส่รองเท้าส้นสูงของผู้ใหญ่' },
-        desc: { zh: '偷偷穿上大人高跟鞋走貓步，結果像企鵝一樣搖晃。', en: 'Secretly wore adult high heels and wobbled like a penguin.', th: 'แอบใส่รองเท้าส้นสูงเดินแบบจนเซเหมือนเพนกวิน' },
-        obj: { zh: '鞋櫃裡那雙紅色高跟鞋', en: 'that pair of red high heels', th: 'รองเท้าส้นสูงสีแดงคู่นั้นในตู้' },
-        act: { zh: '套上大高跟鞋學走貓步', en: 'wearing huge heels and catwalking', th: 'ใส่รองเท้าส้นสูงแล้วหัดเดินแบบ' },
-        twist: { zh: '走不到三步就扭腳摔倒', en: 'tripped and tumbled within three steps', th: 'เดินไม่ถึงสามก้าวก็สะดุดล้มลง' }
-      },
-      {
-        id: 'puppy_bath', icon: '🫧', tag: '小狗泡泡怪', placeType: 'home', defaultRole: 'dad',
-        title: { zh: '8. 幫小狗洗澡變泡泡怪', en: '8. Puppy bath turned into bubble monsters', th: '8. อาบน้ำให้ลูกหมาจนกลายเป็นปีศาจฟองสบู่' },
-        desc: { zh: '幫小狗倒了太多沐浴露，結果全家都沾滿泡泡。', en: 'Used way too much soap on the puppy and got bubbles everywhere.', th: 'เทสบู่อาบน้ำให้ลูกหมาเยอะเกินไปจนฟองเต็มตัวไปหมด' },
-        obj: { zh: '浴室裡那瓶寵物沐浴露', en: 'the pet shampoo bottle in the bathroom', th: 'ขวดแชมพูอาบน้ำหมาในห้องน้ำ' },
-        act: { zh: '倒了一大堆沐浴露搓泡泡', en: 'pouring tons of soap to scrub bubbles', th: 'เทสบู่เยอะมากแล้วถูจนฟองฟู' },
-        twist: { zh: '小狗一甩毛把我們變成泡泡怪', en: 'the puppy shook and turned us into bubble monsters', th: 'ลูกหมาสะบัดขนจนพวกเรากลายเป็นมนุษย์ฟองสบู่' }
-      },
-      {
-        id: 'closet_nap', icon: '🙈', tag: '衣櫃捉迷藏', placeType: 'home', defaultRole: 'friend',
-        title: { zh: '9. 捉迷藏躲衣櫃睡着', en: '9. Fell asleep in the closet during hide-and-seek', th: '9. เล่นซ่อนแอบแล้วเผลอหลับในตู้เสื้อผ้า' },
-        desc: { zh: '玩捉迷藏躲進黑漆漆的衣櫃，竟然舒服得睡着了。', en: 'Hid in the dark closet during hide-and-seek and fell asleep.', th: 'ซ่อนในตู้เสื้อผ้ามืดๆ ตอนเล่นซ่อนแอบจนเผลอหลับไป' },
-        obj: { zh: '房間裡那個大衣櫃', en: 'that big wardrobe in the bedroom', th: 'ตู้เสื้อผ้าใบใหญ่ในห้องนอน' },
-        act: { zh: '鑽進衣櫃用衣服蓋住自己', en: 'hiding under clothes in the closet', th: 'มุดเข้าตู้เสื้อผ้าเอาเสื้อคลุมตัว' },
-        twist: { zh: '躲太久竟然在裡面打呼睡着', en: 'hid so long I started snoring inside', th: 'ซ่อนนานเกินไปจนเผลอหลับกรนอยู่ในตู้' }
-      },
-      {
-        id: 'rain_puddle', icon: '🌧️', tag: '雨天踩水坑', placeType: 'outdoor', defaultRole: 'friend',
-        title: { zh: '10. 下雨天踩水坑濺泥', en: '10. Jumped in rain puddles and splashed mud', th: '10. กระโดดเหยียบแอ่งน้ำฝนจนโคลนกระเด็น' },
-        desc: { zh: '雨停後穿着雨鞋用力踩水坑，濺得褲子滿是泥點。', en: 'Jumped hard in puddles after rain and got covered in mud.', th: 'ใส่รองเท้าบู๊ทกระโดดเหยียบแอ่งน้ำจนเลอะโคลนเต็มกางเกง' },
-        obj: { zh: '門邊那雙黃色小雨鞋', en: 'that pair of yellow rain boots', th: 'รองเท้าบู๊ทกันฝนสีเหลืองคู่นั้น' },
-        act: { zh: '用力跳進水坑踩出大水花', en: 'jumping into puddles to make big splashes', th: 'กระโดดลงแอ่งน้ำให้น้ำกระเซ็นสูง' },
-        twist: { zh: '水花太高濺得全身像斑點狗', en: 'splashed mud everywhere like a spotted dog', th: 'น้ำโคลนกระเด็นเลอะทั้งตัวเหมือนหมาลายจุด' }
-      },
-      {
-        id: 'chase_butterfly', icon: '🦋', tag: '追蝴蝶摔草叢', placeType: 'park', defaultRole: 'cousin',
-        title: { zh: '11. 抓蝴蝶摔進草叢', en: '11. Chased butterflies and tumbled into bushes', th: '11. วิ่งไล่จับผีเสื้อจนล้มเข้าพุ่มไม้' },
-        desc: { zh: '拿着捕蝶網狂追彩蝶，一頭栽進軟綿綿的草叢裡。', en: 'Chased a butterfly with a net and fell right into the bushes.', th: 'ถือสวิงวิ่งไล่ผีเสื้อจนล้มคะมำเข้าไปในพุ่มไม้' },
-        obj: { zh: '陽台那支小捕蝶網', en: 'that small butterfly net on the balcony', th: 'สวิงจับผีเสื้ออันเล็กที่ระเบียง' },
-        act: { zh: '揮着網子追着彩蝶跑', en: 'waving a net to chase a butterfly', th: 'แกว่งสวิงวิ่งตามผีเสื้อสีสวย' },
-        twist: { zh: '沒抓到蝴蝶反倒摔進草叢滿頭草', en: 'missed the butterfly and got leaves all over my head', th: 'จับไม่ได้แถมล้มเข้าพุ่มไม้จนใบไม้ติดเต็มหัว' }
-      },
-      {
-        id: 'mud_cake', icon: '🎂', tag: '泥巴生日蛋糕', placeType: 'garden', defaultRole: 'sister',
-        title: { zh: '12. 用泥巴做生日蛋糕', en: '12. Made a mud birthday cake', th: '12. ปั้นเค้กวันเกิดจากดินโคลน' },
-        desc: { zh: '用濕泥巴捏成雙層蛋糕，插上樹枝當蠟燭慶生。', en: 'Shaped wet mud into a birthday cake with twigs as candles.', th: 'ปั้นดินโคลนเป็นเค้กแล้วปักกิ่งไม้แทนเทียน' },
-        obj: { zh: '公園角落的小塑膠桶', en: 'the little plastic bucket', th: 'ถังพลาสติกใบเล็กในสวน' },
-        act: { zh: '把泥巴捏成蛋糕插上小花', en: 'shaping mud into a cake with flowers', th: 'ปั้นโคลนเป็นก้อนเค้กแล้วปักดอกไม้' },
-        twist: { zh: '假裝吃蛋糕結果糊了滿臉泥巴', en: 'pretended to eat it and got mud all over my face', th: 'แกล้งทำท่ากินจนโคลนเลอะเต็มหน้า' }
-      },
-      {
-        id: 'kite_tree', icon: '🪁', tag: '風箏掛樹梢', placeType: 'park', defaultRole: 'dad',
-        title: { zh: '13. 放風箏掛在樹梢', en: '13. Flew a kite and got it stuck in a tree', th: '13. เล่นว่าวจนติดยอดต้นไม้' },
-        desc: { zh: '興高采烈跑着放風箏，一陣大風把風箏掛在樹上。', en: 'Ran happily flying a kite until a gust blew it into a tree.', th: 'วิ่งเล่นว่าวอย่างสนุกแต่ลมพัดว่าวไปติดบนต้นไม้' },
-        obj: { zh: '那隻彩色的蝴蝶風箏', en: 'that colorful butterfly kite', th: 'ว่าวผีเสื้อหลากสีตัวนั้น' },
-        act: { zh: '拉着線軸在草地迎風奔跑', en: 'running across the grass holding the kite reel', th: 'ถือสายป่านวิ่งต้านลมกลางสนามหญ้า' },
-        twist: { zh: '大風一吹風箏牢牢掛在樹梢上', en: 'a big wind blew the kite right onto a treetop', th: 'ลมแรงพัดว่าวไปติดแน่นอยู่บนยอดไม้' }
-      },
-      {
-        id: 'sand_castle', icon: '🏖️', tag: '海邊堆沙堡', placeType: 'beach', defaultRole: 'cousin',
-        title: { zh: '14. 海邊堆沙堡被浪沖', en: '14. Sandcastle washed away by waves', th: '14. ก่อปราสาททรายริมทะเลแต่โดนคลื่นซัด' },
-        desc: { zh: '辛辛苦苦堆好豪華大沙堡，一個大浪就把它沖平了。', en: 'Built a grand sandcastle, then a big wave flattened it.', th: 'ตั้งใจก่อปราสาททรายอย่างดีแต่คลื่นลูกใหญ่ซัดหายไปหมด' },
-        obj: { zh: '書架上那枚白色的貝殼', en: 'that white seashell on the shelf', th: 'เปลือกหอยสีขาวบนชั้นหนังสือ' },
-        act: { zh: '用小鏟子堆出高大的沙堡', en: 'shoveling sand to build a tall castle', th: 'ใช้พลั่วเล็กตักทรายก่อเป็นปราสาทสูง' },
-        twist: { zh: '剛插上旗子就被大浪沖得無影無蹤', en: 'a huge wave washed it away right after we finished', th: 'เพิ่งปักธงเสร็จคลื่นก็ซัดพังเรียบไม่มีเหลือ' }
-      },
-      {
-        id: 'wall_elephant', icon: '🎨', tag: '粉筆畫大象', placeType: 'home', defaultRole: 'mom',
-        title: { zh: '15. 用粉筆在牆上畫大象', en: '15. Drew a giant elephant on the wall with chalk', th: '15. ใช้ชอล์กวาดรูปช้างตัวใหญ่บนกำแพง' },
-        desc: { zh: '把客廳白牆當成大畫布，用彩色粉筆畫了隻大象。', en: 'Treated the white wall as a canvas and drew a giant elephant.', th: 'ใช้กำแพงสีขาวเป็นกระดาษแล้ววาดรูปช้างตัวใหญ่' },
-        obj: { zh: '抽屜裡那盒彩色粉筆', en: 'that box of colorful chalk', th: 'กล่องชอล์กสีในลิ้นชัก' },
-        act: { zh: '拿着粉筆在白牆上大畫大象', en: 'drawing a huge elephant on the wall', th: 'ถือชอล์กวาดรูปช้างตัวโตบนกำแพงขาว' },
-        twist: { zh: '大象畫成四不像還弄得滿手粉筆灰', en: 'it looked like a funny monster and my hands were dusty', th: 'วาดออกมาดูตลกแถมมือเปื้อนฝุ่นชอล์กเต็มไปหมด' }
-      },
-      {
-        id: 'snow_ball', icon: '⛄', tag: '打雪仗變雪球', placeType: 'outdoor', defaultRole: 'friend',
-        title: { zh: '16. 打雪仗滾成大雪球', en: '16. Snowball fight & rolling in the snow', th: '16. ปาหิมะเล่นจนกลิ้งเป็นลูกบอลหิมะ' },
-        desc: { zh: '冬天和大家歡笑打雪仗，不小心在雪地滾成雪人。', en: 'Had a snowball fight and rolled into a giant human snowball.', th: 'เล่นปาหิมะกันอย่างสนุกจนกลิ้งบนหิมะกลายเป็นตุ๊กตาหิมะ' },
-        obj: { zh: '櫃子裡那雙紅毛線手套', en: 'that pair of red wool mittens', th: 'ถุงมือไหมพรมสีแดงคู่นั้น' },
-        act: { zh: '捏着雪球互相追打歡笑', en: 'making snowballs and chasing each other', th: 'ปั้นลูกหิมะวิ่งไล่ปาใส่กันอย่างสนุก' },
-        twist: { zh: '腳滑滾下雪坡變成大雪球', en: 'slipped down the slope and became a big snowball', th: 'ลื่นกลิ้งลงเนินหิมะจนตัวขาวโพลนเหมือนลูกบอลหิมะ' }
-      },
-      {
-        id: 'cut_bangs', icon: '💈', tag: '自己剪劉海', placeType: 'home', defaultRole: 'mom',
-        title: { zh: '17. 自己剪劉海變狗啃頭', en: '17. Cut my own bangs crooked', th: '17. ตัดผมหน้าม้าเองจนแหว่งเบี้ยว' },
-        desc: { zh: '學理髮師對着鏡子剪劉海，結果剪得像鋸齒一樣短。', en: 'Played barber in front of the mirror and cut crooked bangs.', th: 'เลียนแบบช่างตัดผมส่องกระจกตัดหน้าม้าเองจนสั้นแหว่ง' },
-        obj: { zh: '桌上那把安全小剪刀', en: 'that pair of safety scissors', th: 'กรรไกรอันเล็กบนโต๊ะ' },
-        act: { zh: '對着鏡子咔嚓咔嚓剪劉海', en: 'snipping my bangs in front of the mirror', th: 'ส่องกระจกแล้วใช้กรรไกรตัดผมหน้าม้าเอง' },
-        twist: { zh: '越修越短變成搞笑的鋸齒頭', en: 'kept trimming until it turned into zigzag bangs', th: 'ยิ่งเล็มยิ่งสั้นจนกลายเป็นทรงผมฟันปลาสุดตลก' }
-      },
-      {
-        id: 'flour_cook', icon: '🍳', tag: '煎蛋變白臉貓', placeType: 'home', defaultRole: 'grandparents',
-        title: { zh: '18. 學大人煎蛋滿臉麵粉', en: '18. Tried cooking like an adult, flour everywhere', th: '18. หัดทำอาหารเหมือนผู้ใหญ่จนแป้งเปื้อนเต็มหน้า' },
-        desc: { zh: '想學大人下廚做點心，卻把麵粉撒得滿臉像小花貓。', en: 'Tried cooking snacks like an adult and got flour all over my face.', th: 'อยากหัดทำขนมเหมือนผู้ใหญ่แต่ทำแป้งหกเลอะเต็มหน้าเหมือนลูกแมว' },
-        obj: { zh: '廚房那條小格子圍裙', en: 'that small checkered apron', th: 'ผ้ากันเปื้อนลายสก๊อตผืนเล็กในครัว' },
-        act: { zh: '穿上大圍裙打蛋攪拌麵粉', en: 'wearing a big apron to mix eggs and flour', th: 'ใส่ผ้ากันเปื้อนตอกไข่และคนแป้ง' },
-        twist: { zh: '一打噴嚏把麵粉吹得滿臉都是', en: 'sneezed and blew flour all over my face', th: 'เผลอจามทีเดียวแป้งฟุ้งเลอะขาวไปทั้งหน้า' }
-      },
-      {
-        id: 'giant_bubbles', icon: '🫧', tag: '吹巨型泡泡', placeType: 'park', defaultRole: 'friend',
-        title: { zh: '19. 公園吹巨型泡泡比賽', en: '19. Giant soap bubble contest in the park', th: '19. แข่งเป่าฟองสบู่ยักษ์ในสวนสาธารณะ' },
-        desc: { zh: '在公園比賽吹巨型肥皂泡，泡泡飛滿天還破在鼻尖。', en: 'Competed to blow giant bubbles in the park until one popped on my nose.', th: 'แข่งเป่าฟองสบู่ยักษ์ในสวนจนฟองลอยเต็มฟ้าแล้วแตกใส่จมูก' },
-        obj: { zh: '那支彩色的泡泡棒', en: 'that colorful bubble wand', th: 'ไม้เป่าฟองสบู่หลากสีอันนั้น' },
-        act: { zh: '蘸滿泡泡水迎風甩出巨型泡泡', en: 'dipping the wand to make giant bubbles', th: 'จุ่มน้ำสบู่แล้วแกว่งให้เกิดฟองยักษ์' },
-        twist: { zh: '超大泡泡啪一聲破在我鼻尖上', en: 'a giant bubble popped right on my nose', th: 'ฟองสบู่ยักษ์แตกดังเป๊าะใส่ปลายจมูกพอดี' }
-      },
-      {
-        id: 'ant_glass', icon: '🐞', tag: '放大鏡看螞蟻', placeType: 'garden', defaultRole: 'grandparents',
-        title: { zh: '20. 拿放大鏡觀察螞蟻搬家', en: '20. Watched ants moving house with a magnifying glass', th: '20. ส่องแว่นขยายดูมดย้ายรัง' },
-        desc: { zh: '趴在地上拿放大鏡看螞蟻搬餅乾，看得太入迷忘了時間。', en: 'Lay on the ground watching ants carry crumbs with a magnifying glass.', th: 'นอนคว่ำส่องแว่นขยายดูมดขนเศษขนมจนเพลินลืมเวลา' },
-        obj: { zh: '書桌上的圓形放大鏡', en: 'the round magnifying glass on the desk', th: 'แว่นขยายทรงกลมบนโต๊ะ' },
-        act: { zh: '趴在地上用放大鏡追看螞蟻', en: 'lying down watching ants with a magnifying glass', th: 'นอนส่องแว่นขยายตามดูขบวนมด' },
-        twist: { zh: '看得太入迷竟有螞蟻爬上我鼻尖', en: 'watched so closely an ant crawled onto my nose', th: 'ดูเพลินเกินไปจนมดไต่ขึ้นมาบนจมูก' }
-      }
-    ];
-
-    // =========================================================================
-    // 4. 應用程式全局蝴蝶效應狀態
-    // =========================================================================
-    let gameState = {
-      studentName: '陳樂言',
-      studentClass: '6N',
-      langMode: 'all', // 'all' | 'en' | 'th' | 'zh'
-      currentStep: 1,
-      activeTab: 'form',
-      skillsHighlight: true,
-
-      // 第 1 關
-      storyId: 'mud_paddy',
-
-      // 第 2 關（四素：時、人、地、事）
-      timeIdx: 0,
-      roleKey: 'cousin',
-      placeIdx: 0,
-      causeIdx: 0,
-
-      // 第 3 關（片段一）
-      p1ActionIdx: 0,
-      p1WarnIdx: 0,
-      p1ThoughtIdx: 0,
-
-      // 第 4 關（片段二）
-      p2TwistIdx: 0,
-      p2ReactionIdx: 0,
-      p2EndingIdx: 0,
-
-      // 第 5 關（總結段）
-      moralIdx: 0,
-      futureIdx: 0,
-
-      // 第 6 關（引子段）
-      introObjIdx: 0,
-      introEventIdx: 0,
-      introFeelingIdx: 0
-    };
-
-    function getCurrentStory() {
-      return STORY_BRANCHES.find(s => s.id === gameState.storyId) || STORY_BRANCHES[0];
+function choose(key,val){
+  if(key==="story"){
+    const i=Number(val);
+    if(!Number.isInteger(i)||!stories[i])return;
+    if(i!==S.story){
+      S.story=i;S.person=stories[i].roles[0];S.prep=0;S.event=0;
     }
-
-    function getCurrentRole() {
-      return ROLES.find(r => r.key === gameState.roleKey) || ROLES[0];
-    }
-
-    // =========================================================================
-    // 5. 動態蝴蝶效應選項庫（第 2 至第 6 關，每道題目嚴格提供 6 個精簡三語選項！）
-    //    設計目標：五段組合起來約 115–155 字（非華語六年級 110 字以上精簡標準）
-    // =========================================================================
-
-    // --- 第 2 關：四素背景（每題 6 個選項） ---
-    function getStep2Options() {
-      const s = getCurrentStory();
-      const r = getCurrentRole();
-
-      // 2-1 時間（6選項）
-      const timeOptions = [
-        { tag: '年幼入學前', zh: '讀幼稚園那年', en: 'when I was in kindergarten', th: 'ตอนเรียนอนุบาลปีนั้น' },
-        { tag: '暑假時光', zh: '六歲那年暑假', en: 'during summer vacation at age six', th: 'ช่วงปิดเทอมฤดูร้อนตอนอายุหกขวบ' },
-        { tag: '快樂週末', zh: '小時候一個週末', en: 'one weekend in my childhood', th: 'วันหยุดสุดสัปดาห์หนึ่งตอนเด็ก' },
-        { tag: '晴朗午後', zh: '七歲一個晴朗下午', en: 'on a sunny afternoon at age seven', th: 'บ่ายวันอากาศแจ่มใสตอนอายุเจ็ดขวบ' },
-        { tag: '難忘假期', zh: '一年級的長假期', en: 'during a long holiday in Grade 1', th: 'ช่วงวันหยุดยาวตอน ป.1' },
-        { tag: '涼爽傍晚', zh: '童年一個涼爽傍晚', en: 'on a cool evening in my childhood', th: 'เย็นวันหนึ่งที่อากาศเย็นสบายตอนเด็ก' }
-      ];
-
-      // 2-2 人物（6個角色，決定後面所有人物稱謂！）
-      const whoOptions = ROLES.map(role => ({
-        role: role.key,
-        tag: role.tag,
-        zh: role.zh,
-        en: role.en,
-        th: role.th
-      }));
-
-      // 2-3 地點（6選項，依故事場景 placeType 動態配對）
-      const placeMap = {
-        outdoor: [
-          { tag: '鄉下田野', zh: '鄉下田野裡', en: 'in the countryside fields', th: 'กลางทุ่งนาต่างจังหวัด' },
-          { tag: '家門小路', zh: '家門前小路上', en: 'on the path outside home', th: 'บนทางเดินหน้าบ้าน' },
-          { tag: '寬闊草地', zh: '寬闊草地上', en: 'on the wide grassy field', th: 'บนสนามหญ้ากว้าง' },
-          { tag: '村口空地', zh: '村口空地上', en: 'in the open square of the village', th: 'ลานกว้างหน้าหมู่บ้าน' },
-          { tag: '郊外山坡', zh: '郊外小山坡', en: 'on a gentle hillside', th: 'บนเนินเขาเล็กๆ ชานเมือง' },
-          { tag: '大樹底下', zh: '大樹蔭底下', en: 'under a big shady tree', th: 'ใต้ร่มไม้ใหญ่' }
-        ],
-        park: [
-          { tag: '樓下公園', zh: '樓下公園裡', en: 'in the park downstairs', th: 'ในสวนสาธารณะข้างล่างบ้าน' },
-          { tag: '大草坪上', zh: '公園大草坪上', en: 'on the big park lawn', th: 'บนสนามหญ้าใหญ่ในสวน' },
-          { tag: '池塘旁邊', zh: '公園池塘邊', en: 'by the park pond', th: 'ริมสระน้ำในสวนสาธารณะ' },
-          { tag: '遊樂場旁', zh: '兒童遊樂場旁', en: 'beside the playground', th: 'ข้างสนามเด็กเล่น' },
-          { tag: '花叢小徑', zh: '公園花叢邊', en: 'by the park flowerbeds', th: 'ริมพุ่มดอกไม้ในสวน' },
-          { tag: '柳樹底下', zh: '彎腰柳樹下', en: 'under the willow tree', th: 'ใต้ต้นหลิวในสวน' }
-        ],
-        garden: [
-          { tag: '家裡小花園', zh: '家裡小花園裡', en: 'in our little garden', th: 'ในสวนเล็กๆ ที่บ้าน' },
-          { tag: '陽台角落', zh: '家裡陽台邊', en: 'on the home balcony', th: 'ตรงระเบียงบ้าน' },
-          { tag: '花圃旁邊', zh: '樓下花圃旁', en: 'beside the flowerbed', th: 'ข้างแปลงดอกไม้' },
-          { tag: '院子泥地', zh: '院子泥地上', en: 'on the courtyard soil', th: 'บนพื้นดินในลานบ้าน' },
-          { tag: '公園草叢', zh: '公園草叢邊', en: 'by the park bushes', th: 'ริมพุ่มหญ้าในสวน' },
-          { tag: '大樹底下', zh: '院子大樹下', en: 'under the yard tree', th: 'ใต้ต้นไม้ใหญ่ในบ้าน' }
-        ],
-        home: [
-          { tag: '家裡客廳', zh: '家裡客廳中', en: 'in the living room', th: 'ในห้องนั่งเล่นที่บ้าน' },
-          { tag: '自己睡房', zh: '家裡睡房裡', en: 'in the bedroom at home', th: 'ในห้องนอนที่บ้าน' },
-          { tag: '客廳鏡前', zh: '客廳大鏡子前', en: 'in front of the mirror', th: 'หน้ากระจกบานใหญ่ในบ้าน' },
-          { tag: '廚房飯廳', zh: '廚房和飯廳裡', en: 'in the kitchen and dining room', th: 'ในห้องครัวและห้องอาหาร' },
-          { tag: '浴室門邊', zh: '家裡浴室裡', en: 'in the bathroom at home', th: 'ในห้องน้ำที่บ้าน' },
-          { tag: '溫暖家中', zh: '溫暖的家裡', en: 'at our cozy home', th: 'ที่บ้านอันอบอุ่น' }
-        ],
-        beach: [
-          { tag: '金色沙灘', zh: '金色沙灘上', en: 'on the golden beach', th: 'บนชายหาดสีทอง' },
-          { tag: '海邊浪旁', zh: '海邊淺水旁', en: 'by the shallow waves', th: 'ริมน้ำตื้นชายทะเล' },
-          { tag: '大傘底下', zh: '沙灘大傘下', en: 'under the beach umbrella', th: 'ใต้ร่มชายหาด' },
-          { tag: '椰樹沙地', zh: '海邊椰樹下', en: 'under the beach palms', th: 'ใต้ต้นมะพร้าวริมทะเล' },
-          { tag: '礁石旁邊', zh: '海邊小石旁', en: 'beside the coastal rocks', th: 'ข้างโขดหินริมทะเล' },
-          { tag: '海風岸邊', zh: '涼爽海岸邊', en: 'along the breezy shore', th: 'ริมฝั่งทะเลลมเย็น' }
-        ]
-      };
-      const placeOptions = placeMap[s.placeType] || placeMap.park;
-
-      // 2-4 起因（6選項，連動故事動作與人物）
-      const causeOptions = [
-        { tag: '好奇頑皮', zh: `我一時頑皮，拉着${r.zh}一起${s.act.zh}`, en: `feeling playful, I pulled ${r.en} into ${s.act.en}`, th: `ฉันซนเลยชวน${r.th}มา${s.act.th}` },
-        { tag: '天真幻想', zh: `我天真爛漫，提議和${r.zh}試試${s.act.zh}`, en: `innocently, I suggested ${s.act.en} with ${r.en}`, th: `ด้วยความไร้เดียงสา ฉันชวน${r.th}ลอง${s.act.th}` },
-        { tag: '無聊找樂', zh: `我覺得無聊，便約${r.zh}去${s.act.zh}`, en: `feeling bored, I asked ${r.en} to join ${s.act.en}`, th: `ฉันรู้สึกเบื่อ เลยชวน${r.th}ไป${s.act.th}` },
-        { tag: '古靈精怪', zh: `我機靈一動，想和${r.zh}比賽${s.act.zh}`, en: `a cheeky idea popped up: a contest of ${s.act.en} with ${r.en}`, th: `ฉันปิ๊งไอเดียชวน${r.th}แข่ง${s.act.th}` },
-        { tag: '興奮提議', zh: `我興奮不已，迫不及待和${r.zh}${s.act.zh}`, en: `excitedly, I couldn't wait to do ${s.act.en} with ${r.en}`, th: `ฉันตื่นเต้นมาก รีบชวน${r.th}มา${s.act.th}` },
-        { tag: '模仿大人', zh: `我年幼無知，愛裝模作樣拉${r.zh}${s.act.zh}`, en: `young and silly, I acted grown-up and got ${r.en} into ${s.act.en}`, th: `ตอนเด็กยังไม่ประสีประสา เลยชวน${r.th}ทำท่าทาง${s.act.th}` }
-      ];
-
-      return { timeOptions, whoOptions, placeOptions, causeOptions };
-    }
-
-    // --- 第 3 關：片段（一）好玩過程（每題 6 個選項） ---
-    function getStep3Options() {
-      const s = getCurrentStory();
-      const r = getCurrentRole();
-
-      // 3-1 趣味動作（6選項）
-      const p1ActionOptions = [
-        { tag: '興致勃勃', zh: `我興致勃勃地${s.act.zh}，玩得不亦樂乎`, en: `I eagerly tried ${s.act.en} and had a blast`, th: `ฉัน${s.act.th}อย่างตื่นเต้นและสนุกสุดๆ` },
-        { tag: '手舞足蹈', zh: `我一邊${s.act.zh}，一邊高興得手舞足蹈`, en: `I danced with joy while ${s.act.en}`, th: `ฉันทั้ง${s.act.th}ทั้งกระโดดโลดเต้นดีใจ` },
-        { tag: '嘻嘻哈哈', zh: `我和${r.zh}嘻嘻哈哈地${s.act.zh}，十分快活`, en: `${r.en} and I giggled happily while ${s.act.en}`, th: `ฉันกับ${r.th}หัวเราะคิกคักขณะ${s.act.th}` },
-        { tag: '裝模作樣', zh: `我裝模作樣地${s.act.zh}，自以為很厲害`, en: `I acted like a pro while ${s.act.en}`, th: `ฉันทำท่าเหมือนผู้เชี่ยวชาญตอน${s.act.th}` },
-        { tag: '全力以赴', zh: `我瞪大雙眼專心${s.act.zh}，動作十分滑稽`, en: `I focused wide-eyed on ${s.act.en}, looking silly`, th: `ฉันเบิกตากว้างตั้งใจ${s.act.th}ด้วยท่าทางตลกๆ` },
-        { tag: '活潑調皮', zh: `我活潑地跳來跳去，不停${s.act.zh}`, en: `I hopped around playfully, non-stop ${s.act.en}`, th: `ฉันกระโดดโลดเต้นไปมาและ${s.act.th}ไม่หยุด` }
-      ];
-
-      // 3-2 人物反應／對話（6選項，鎖定角色 r！）
-      const p1WarnOptions = [
-        { tag: `${r.zh}提醒`, zh: `${r.zh}笑說：「小心點，別弄亂了！」`, en: `${r.en} laughed, "Be careful, don't make a mess!"`, th: `${r.th}หัวเราะแล้วบอกว่า “ระวังหน่อยนะ อย่าทำเลอะล่ะ!”` },
-        { tag: `${r.zh}拍手`, zh: `${r.zh}拍手大讚：「你真古靈精怪！」`, en: `${r.en} clapped and said, "You're so cheeky!"`, th: `${r.th}ปรบมือชมว่า “เธอช่างแสนซนจริงๆ!”` },
-        { tag: `${r.zh}陪玩`, zh: `${r.zh}陪我嘻皮笑臉，也跟着一起玩`, en: `${r.en} grinned playfully and joined right in`, th: `${r.th}ยิ้มร่าแล้วมาร่วมเล่นสนุกด้วยกัน` },
-        { tag: `${r.zh}加油`, zh: `${r.zh}在旁喊加油，我們充滿歡聲笑語`, en: `${r.en} cheered beside me amidst our laughter`, th: `${r.th}เชียร์อยู่ข้างๆ เต็มไปด้วยเสียงหัวเราะ` },
-        { tag: `${r.zh}好奇`, zh: `${r.zh}瞪大眼睛問：「這樣真的行嗎？」`, en: `${r.en} asked wide-eyed, "Will that really work?"`, th: `${r.th}ตาโตแล้วถามว่า “ทำแบบนี้จะได้ผลจริงเหรอ?”` },
-        { tag: `${r.zh}逗樂`, zh: `${r.zh}被我逗得樂不可支，笑彎了腰`, en: `${r.en} was so amused and doubled over laughing`, th: `${r.th}ขำจนตัวงอกับท่าทางของฉัน` }
-      ];
-
-      // 3-3 心理獨白（6選項）
-      const p1ThoughtOptions = [
-        { tag: '得意洋洋', zh: '「哈哈，我真是世上最聰明的小孩！」', en: '"Haha, I am the smartest kid in the world!"', th: '“ฮ่าๆ ฉันเป็นเด็กที่ฉลาดที่สุดในโลกเลย!”' },
-        { tag: '滿心期待', zh: '「太好玩了，一定會成功！」', en: '"So fun! It will definitely work!"', th: '“สนุกจัง ต้องสำเร็จแน่นอน!”' },
-        { tag: '自以為是', zh: '「這點小事，完全難不倒我！」', en: '"This is easy, nothing can stop me!"', th: '“เรื่องแค่นี้ สบายมากสำหรับฉัน!”' },
-        { tag: '興奮不已', zh: '「我的心快要飛到雲彩裡去了！」', en: '"My heart is floating up to the clouds!"', th: '“ดีใจจนใจจะลอยขึ้นไปบนก้อนเมฆแล้ว!”' },
-        { tag: '天真幻想', zh: '「原來大人的世界這麼有趣！」', en: '"The grown-up world is so much fun!"', th: '“โลกของผู้ใหญ่สนุกแบบนี้นี่เอง!”' },
-        { tag: '快活無比', zh: '「今天真是我最快樂的一天！」', en: '"Today is the happiest day ever!"', th: '“วันนี้เป็นวันที่ฉันมีความสุขที่สุดเลย!”' }
-      ];
-
-      return { p1ActionOptions, p1WarnOptions, p1ThoughtOptions };
-    }
-
-    // --- 第 4 關：片段（二）高潮轉折與結局（每題 6 個選項） ---
-    function getStep4Options() {
-      const s = getCurrentStory();
-      const r = getCurrentRole();
-
-      // 4-1 趣事高潮（6選項，緊扣故事專屬 twist！）
-      const p2TwistOptions = [
-        { tag: '故事專屬高潮', zh: `我太得意，竟然${s.twist.zh}`, en: `getting carried away, I ${s.twist.en}`, th: `ฉันเพลินไปหน่อยเลย${s.twist.th}` },
-        { tag: '突然出糗', zh: `一不小心，我${s.twist.zh}`, en: `accidentally, I ${s.twist.en}`, th: `ไม่ทันระวัง ฉันก็${s.twist.th}` },
-        { tag: '樂極生趣', zh: `正玩得痛快，誰料${s.twist.zh}`, en: `right at the peak of fun, I ${s.twist.en}`, th: `กำลังสนุกเต็มที่ จู่ๆ ก็${s.twist.th}` },
-        { tag: '亂作一團', zh: `現場亂作一團，我竟然${s.twist.zh}`, en: `chaos broke out and I ${s.twist.en}`, th: `วุ่นวายไปหมด แถมฉันยัง${s.twist.th}` },
-        { tag: '手忙腳亂', zh: `我手忙腳亂，結果${s.twist.zh}`, en: `I fumbled around and ${s.twist.en}`, th: `ฉันทำตัวไม่ถูก สุดท้ายเลย${s.twist.th}` },
-        { tag: '搞笑收場', zh: `短短一瞬間，我便${s.twist.zh}`, en: `in a split second, I ${s.twist.en}`, th: `แค่พริบตาเดียว ฉันก็${s.twist.th}` }
-      ];
-
-      // 4-2 五官神態與動作（6選項）
-      const p2ReactionOptions = [
-        { tag: '目瞪口呆', zh: '我嚇得目瞪口呆，臉紅得像蘋果', en: 'I froze in shock, blushing like an apple', th: 'ฉันตกใจตาค้าง หน้าแดงเหมือนแอปเปิ้ล' },
-        { tag: '撓頭傻笑', zh: '我尷尬地撓撓頭，忍不住傻笑起來', en: 'I scratched my head and giggled awkwardly', th: 'ฉันเกาหัวเขินๆ แล้วหัวเราะแห้งๆ ออกมา' },
-        { tag: '哈哈大笑', zh: '我眨眨眼，接着也跟着哈哈大笑', en: 'I blinked, then burst out laughing too', th: 'ฉันกะพริบตาปริบๆ แล้วก็หัวเราะตามออกมา' },
-        { tag: '扮鬼臉', zh: '我吐了吐舌頭，模樣十分滑稽可笑', en: 'I stuck out my tongue, looking hilarious', th: 'ฉันแลบลิ้นทำหน้าทะเล้น ดูตลกมาก' },
-        { tag: '愣在原地', zh: '我愣在原地瞪大雙眼，不知所措', en: 'I stood frozen with wide eyes', th: 'ฉันยืนอึ้งตาโต ทำอะไรไม่ถูก' },
-        { tag: '拍手笑翻', zh: '我笑得前俯後仰，眼淚都流出來了', en: 'I laughed so hard tears came out', th: 'ฉันหัวเราะจนตัวงอ น้ำตาไหลเลย' }
-      ];
-
-      // 4-3 歡笑結局（6選項，鎖定角色 r！）
-      const p2EndingOptions = [
-        { tag: `${r.zh}拍照留念`, zh: `${r.zh}忍俊不禁，連忙拍下這張搞笑照片`, en: `${r.en} couldn't help laughing and snapped a funny photo`, th: `${r.th}กลั้นขำไม่อยู่ รีบถ่ายรูปตลกๆ นี้เก็บไว้` },
-        { tag: `${r.zh}幫忙清理`, zh: `${r.zh}邊笑邊幫我清理，場面溫馨又搞笑`, en: `${r.en} laughed while helping me clean up warmly`, th: `${r.th}หัวเราะไปช่วยฉันทำความสะอาดไปอย่างอบอุ่น` },
-        { tag: `${r.zh}捧腹大笑`, zh: `${r.zh}笑得合不攏嘴，說我真是開心果`, en: `${r.en} laughed endlessly and called me a little clown`, th: `${r.th}หัวเราะไม่หยุดและบอกว่าฉันเป็นตัวสร้างเสียงหัวเราะ` },
-        { tag: `一起收拾`, zh: `我和${r.zh}相視大笑，一起收拾好殘局`, en: `${r.en} and I laughed together and cleaned up the mess`, th: `ฉันกับ${r.th}มองหน้ากันแล้วหัวเราะ ช่วยกันเก็บกวาด` },
-        { tag: `溫馨擁抱`, zh: `${r.zh}溫柔地摸摸我的頭，笑聲迴盪四周`, en: `${r.en} gently patted my head as laughter echoed`, th: `${r.th}ลูบหัวฉันเบาๆ ท่ามกลางเสียงหัวเราะ` },
-        { tag: `全家歡笑`, zh: `${r.zh}把這件趣事告訴大家，逗得全家大笑`, en: `${r.en} told everyone and made the whole family laugh`, th: `${r.th}เล่าเรื่องนี้ให้ทุกคนฟังจนหัวเราะกันทั้งบ้าน` }
-      ];
-
-      return { p2TwistOptions, p2ReactionOptions, p2EndingOptions };
-    }
-
-    // --- 第 5 關：總結段（每題 6 個選項） ---
-    function getStep5Options() {
-      const r = getCurrentRole();
-
-      // 5-1 個人感受／道理反思（6選項）
-      const moralOptions = [
-        { tag: '無憂無慮', zh: '雖然當時幼稚可笑，但童年真是無憂無慮', en: 'Though silly back then, childhood was so carefree', th: 'แม้ตอนนั้นจะดูไร้เดียงสา แต่วัยเด็กช่างไร้กังวลจริงๆ' },
-        { tag: '珍惜回憶', zh: '這件趣事就像閃亮珍珠，值得我永遠珍藏', en: 'This funny memory shines like a pearl to treasure forever', th: 'ความทรงจำนี้เหมือนไข่มุกที่ควรค่าแก่การเก็บรักษาตลอดไป' },
-        { tag: '感謝陪伴', zh: `感謝${r.zh}陪我度過這段快樂幸福的時光`, en: `Thankful to ${r.en} for sharing such a joyful time`, th: `ขอบคุณ${r.th}ที่อยู่เคียงข้างในช่วงเวลาแห่งความสุขนี้` },
-        { tag: '長大懂事', zh: '現在我長大懂事了，回想起來格外甜蜜', en: 'Now that I am older, recalling it feels extra sweet', th: 'ตอนนี้ฉันโตขึ้นแล้ว พอนึกย้อนกลับไปก็รู้สึกอบอุ่นใจมาก' },
-        { tag: '歡樂童年', zh: '童年的每一天都充滿歡笑，令人回味無窮', en: 'Every day of childhood was full of laughter and joy', th: 'ทุกวันในวัยเด็กเต็มไปด้วยเสียงหัวเราะที่น่าจดจำ' },
-        { tag: '天真可貴', zh: '那份年幼無知的天真，是最寶貴的禮物', en: 'That innocent silliness is the most precious gift', th: 'ความไร้เดียงสาในวัยเด็กคือของขวัญที่ล้ำค่าที่สุด' }
-      ];
-
-      // 5-2 期盼／童心（6選項）
-      const futureOptions = [
-        { tag: '永保童心', zh: '我希望長大後也能永保這份純真的童心', en: 'I hope to keep this pure childlike heart forever', th: 'ฉันหวังว่าจะรักษาความสดใสแบบเด็กๆ นี้ไว้ตลอดไป' },
-        { tag: '再創歡笑', zh: `盼望日後能和${r.zh}一起創造更多歡樂回憶`, en: `I hope to create more happy memories with ${r.en}`, th: `หวังว่าจะได้สร้างความทรงจำดีๆ กับ${r.th}อีกมากมาย` },
-        { tag: '快樂成長', zh: '願這份歡聲笑語永遠陪伴我快樂成長', en: 'May this laughter always accompany me as I grow', th: 'ขอให้เสียงหัวเราะนี้อยู่คู่กับการเติบโตของฉันตลอดไป' },
-        { tag: '分享趣事', zh: '以後我也要把這件趣事分享給更多人聽', en: 'I want to share this funny story with more people', th: 'ต่อไปฉันอยากเล่าเรื่องตลกนี้ให้คนอื่นฟังอีก' },
-        { tag: '珍惜當下', zh: '我要好好珍惜與家人朋友相處的每一刻', en: 'I will cherish every moment with family and friends', th: 'ฉันจะเห็นคุณค่าของทุกช่วงเวลาที่ได้อยู่กับคนรัก' },
-        { tag: '留戀童年', zh: '這段天真爛漫的童年，我永遠都不會忘記', en: 'I will never forget this innocent, wonderful childhood', th: 'ฉันจะไม่มีวันลืมวัยเด็กที่แสนสดใสนี้เลย' }
-      ];
-
-      return { moralOptions, futureOptions };
-    }
-
-    // --- 第 6 關：引子段（倒敍法：物 → 事 → 情，每題 6 個選項） ---
-    function getStep6Options() {
-      const s = getCurrentStory();
-      const r = getCurrentRole();
-
-      // 6-1 物（6選項，第一個永遠是該故事的專屬物件！）
-      const introObjOptions = [
-        { tag: '故事專屬物件', zh: s.obj.zh, en: s.obj.en, th: s.obj.th },
-        { tag: '童年相簿', zh: '書架上那本舊相簿', en: 'that old photo album on the shelf', th: 'อัลบั้มรูปเก่าบนชั้นหนังสือ' },
-        { tag: '搞笑照片', zh: '桌上一張童年搞笑照片', en: 'a funny childhood photo on the desk', th: 'รูปถ่ายตลกๆ สมัยเด็กบนโต๊ะ' },
-        { tag: '玩具百寶箱', zh: '房間裡的舊玩具箱', en: 'the old toy box in my room', th: 'กล่องของเล่นเก่าในห้อง' },
-        { tag: '兒時日記', zh: '抽屜裡的童年畫冊', en: 'the childhood sketchbook in the drawer', th: 'สมุดวาดรูปสมัยเด็กในลิ้นชัก' },
-        { tag: '窗外風景', zh: '窗外快樂玩耍的小孩', en: 'kids playing happily outside', th: 'เด็กๆ ที่กำลังเล่นอย่างสนุกนอกหน้าต่าง' }
-      ];
-
-      // 6-2 事（6選項，緊扣故事標題與鎖定角色 r）
-      const introEventOptions = [
-        { tag: '點明趣事', zh: `那次和${r.zh}${s.act.zh}的趣事`, en: `that funny time ${s.act.en} with ${r.en}`, th: `เรื่องตลกตอน${s.act.th}กับ${r.th}` },
-        { tag: '點明高潮', zh: `小時候${s.twist.zh}的搞笑經歷`, en: `that hilarious time I ${s.twist.en}`, th: `ประสบการณ์ตลกๆ ตอนฉัน${s.twist.th}` },
-        { tag: '童年頑皮', zh: `兒時和${r.zh}一起頑皮玩耍的情形`, en: `playing mischievously with ${r.en} as a kid`, th: `ตอนเล่นซนกับ${r.th}สมัยเด็ก` },
-        { tag: '難忘往事', zh: `那次幼稚可笑的童年往事`, en: `that silly and funny childhood memory`, th: `ความทรงจำสุดเปิ่นในวัยเด็กครั้งนั้น` },
-        { tag: '歡笑時刻', zh: `那次和${r.zh}鬧出笑話的快樂時光`, en: `that joyful time ${r.en} and I had a funny mishap`, th: `ช่วงเวลาสนุกๆ ที่เกิดเรื่องฮากับ${r.th}` },
-        { tag: '天真回憶', zh: `小時候天真爛漫的趣事`, en: `that innocent funny story from childhood`, th: `เรื่องสนุกไร้เดียงสาในวัยเด็ก` }
-      ];
-
-      // 6-3 情（6選項）
-      const introFeelingOptions = [
-        { tag: '忍俊不禁', zh: '至今仍讓我忍俊不禁', en: 'still makes me burst out laughing today', th: 'จนถึงวันนี้ยังทำให้ฉันอดขำไม่ได้' },
-        { tag: '懷念不已', zh: '讓我對童年懷念不已', en: 'makes me miss my childhood dearly', th: 'ทำให้ฉันคิดถึงวัยเด็กอย่างมาก' },
-        { tag: '回味無窮', zh: '至今依然讓我回味無窮', en: 'still feels wonderfully sweet to recall', th: 'จนถึงวันนี้ยังชวนให้นึกถึงอย่างมีความสุข' },
-        { tag: '開心大笑', zh: '總會讓我開心地笑出來', en: 'always brings a big smile to my face', th: 'มักทำให้ฉันยิ้มและหัวเราะออกมาเสมอ' },
-        { tag: '倍感溫暖', zh: '心裡頓時感到無比溫暖', en: 'instantly warms my heart', th: 'ทำให้ในใจรู้สึกอบอุ่นขึ้นมาทันที' },
-        { tag: '難以忘懷', zh: '至今仍讓我難以忘懷', en: 'remains unforgettable to this day', th: 'ยังคงจำไม่ลืมจนถึงทุกวันนี้' }
-      ];
-
-      return { introObjOptions, introEventOptions, introFeelingOptions };
-    }
-
-    // =========================================================================
-    // 6. 頂部零打字點名按鈕 ＋ 蝴蝶效應連鎖追蹤條
-    // =========================================================================
-    function renderStudentButtons() {
-      const container = document.getElementById('studentButtonsRow');
-      container.innerHTML = STUDENTS_LIST.map(st => {
-        const active = (gameState.studentName === st.name);
-        return `
-          <button onclick="selectStudent('${st.name}', '${st.cls}')"
-            class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-black border-2 transition ${
-              active
-                ? 'bg-teal-600 text-white border-teal-700 shadow-sm scale-105'
-                : 'bg-slate-50 text-[#1e3a5f] border-slate-200 hover:border-teal-500 hover:bg-teal-50'
-            }">
-            ${active ? '✓ ' : ''}${st.name}
-          </button>
-        `;
-      }).join('');
-    }
-
-    function selectStudent(name, cls) {
-      gameState.studentName = name;
-      gameState.studentClass = cls || '6N';
-      renderStudentButtons();
-      updateMindMapHeader();
-    }
-
-    function updateMindMapHeader() {
-      document.getElementById('mapNameText').textContent = gameState.studentName;
-      document.getElementById('mapClassText').textContent = gameState.studentClass;
-    }
-
-    function renderButterflyChainTracker() {
-      const s = getCurrentStory();
-      const r = getCurrentRole();
-      const s2 = getStep2Options();
-      const placeObj = s2.placeOptions[gameState.placeIdx] || s2.placeOptions[0];
-
-      const chainPills = [
-        { label: `主線：${s.icon} ${s.tag}`, color: 'bg-amber-100 text-amber-950 border-amber-300' },
-        { label: `物件：${s.obj.zh}`, color: 'bg-emerald-100 text-emerald-950 border-emerald-300' },
-        { label: `鎖定人物：${r.zh}`, color: 'bg-sky-100 text-sky-950 border-sky-300' },
-        { label: `地點：${placeObj.zh}`, color: 'bg-teal-100 text-teal-950 border-teal-300' },
-        { label: `高潮：${s.twist.zh}`, color: 'bg-rose-100 text-rose-950 border-rose-300' }
-      ];
-
-      document.getElementById('butterflyChainTracker').innerHTML = chainPills.map((p, i) => `
-        <span class="chain-pill px-2.5 py-1 rounded-full border font-bold ${p.color}">
-          ${p.label}
-        </span>
-        ${i < chainPills.length - 1 ? '<span class="text-slate-400 font-black">➔</span>' : ''}
-      `).join('');
-    }
-
-    // =========================================================================
-    // 7. 語言模式切換（繁中・英文・泰文）
-    // =========================================================================
-    function setLangMode(mode) {
-      gameState.langMode = mode;
-      document.body.classList.remove('hide-en', 'hide-th');
-      if (mode === 'en') document.body.classList.add('hide-th');
-      if (mode === 'th') document.body.classList.add('hide-en');
-      if (mode === 'zh') document.body.classList.add('hide-en', 'hide-th');
-
-      ['all', 'en', 'th', 'zh'].forEach(m => {
-        const btn = document.getElementById('langMode' + m.charAt(0).toUpperCase() + m.slice(1));
-        if (!btn) return;
-        btn.className = (m === mode)
-          ? 'px-2 py-1.5 rounded-lg text-xs font-bold bg-[#1e3a5f] text-white shadow-sm'
-          : 'px-2 py-1.5 rounded-lg text-xs font-bold bg-white border border-slate-300 text-slate-700 hover:bg-slate-100';
-      });
-    }
-
-    // =========================================================================
-    // 8. 分頁與關卡導航
-    // =========================================================================
-    function switchMainTab(tab) {
-      gameState.activeTab = tab;
-      ['form', 'map', 'essay'].forEach(t => {
-        const viewEl = document.getElementById('view' + t.charAt(0).toUpperCase() + t.slice(1));
-        const navEl = document.getElementById('navTab' + t.charAt(0).toUpperCase() + t.slice(1));
-        if (t === tab) {
-          viewEl.classList.remove('hidden');
-          navEl.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-black bg-white text-[#1e3a5f] shadow transition';
-        } else {
-          viewEl.classList.add('hidden');
-          navEl.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-black bg-white/15 hover:bg-white/25 text-white transition';
-        }
-      });
-
-      if (tab === 'map') renderMindMap();
-      if (tab === 'essay') renderFullEssay();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function goStep(stepNum) {
-      gameState.currentStep = Math.max(1, Math.min(6, stepNum));
-      renderStepGame();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function changeStep(delta) {
-      if (gameState.currentStep === 6 && delta === 1) {
-        switchMainTab('map');
-        return;
-      }
-      goStep(gameState.currentStep + delta);
-    }
-
-    // =========================================================================
-    // 9. 選擇卡片點擊處理器（觸發蝴蝶效應即時重繪）
-    // =========================================================================
-    function selectStoryBranch(storyId) {
-      gameState.storyId = storyId;
-      const story = getCurrentStory();
-      gameState.roleKey = story.defaultRole;
-      gameState.timeIdx = 0;
-      gameState.placeIdx = 0;
-      gameState.causeIdx = 0;
-      gameState.p1ActionIdx = 0;
-      gameState.p1WarnIdx = 0;
-      gameState.p1ThoughtIdx = 0;
-      gameState.p2TwistIdx = 0;
-      gameState.p2ReactionIdx = 0;
-      gameState.p2EndingIdx = 0;
-      gameState.moralIdx = 0;
-      gameState.futureIdx = 0;
-      gameState.introObjIdx = 0;
-      gameState.introEventIdx = 0;
-      gameState.introFeelingIdx = 0;
-
-      renderButterflyChainTracker();
-      renderStepGame();
-    }
-
-    function selectWhoRole(roleKey) {
-      gameState.roleKey = roleKey;
-      renderButterflyChainTracker();
-      renderStepGame();
-    }
-
-    function selectOptionIndex(stateKey, idx) {
-      gameState[stateKey] = idx;
-      renderButterflyChainTracker();
-      renderStepGame();
-    }
-
-    // =========================================================================
-    // 10. 渲染純點擊選項卡片組（每題 6 個三語選項卡）
-    // =========================================================================
-    function buildChoiceGridHtml(titleZh, titleEn, titleTh, headerColorClass, options, currentIdx, onClickFnName, stateKeyOrIsRole) {
-      const cards = options.map((opt, idx) => {
-        const isSelected = (stateKeyOrIsRole === 'ROLE')
-          ? (opt.role === gameState.roleKey)
-          : (idx === currentIdx);
-
-        const clickCall = (stateKeyOrIsRole === 'ROLE')
-          ? `selectWhoRole('${opt.role}')`
-          : `${onClickFnName}('${stateKeyOrIsRole}', ${idx})`;
-
-        return `
-          <div onclick="${clickCall}"
-            class="choice-card rounded-2xl border-2 p-3.5 flex flex-col justify-between gap-2 ${
-              isSelected ? 'choice-selected' : 'border-slate-200 bg-white'
-            }">
-            <div>
-              <div class="flex items-center justify-between gap-2 mb-1.5">
-                <span class="px-2 py-0.5 rounded-md text-[11px] font-bold ${
-                  isSelected ? 'bg-teal-700 text-white' : 'bg-slate-100 text-slate-700'
-                }">
-                  ${opt.tag || ('選項 ' + (idx + 1))}
-                </span>
-                ${isSelected ? '<span class="text-teal-800 font-black text-xs">✓ 已選擇</span>' : '<span class="text-slate-400 text-xs">點擊選擇</span>'}
-              </div>
-              <div class="text-sm sm:text-base font-bold text-[#1e3a5f] leading-relaxed">
-                ${opt.zh}
-              </div>
-            </div>
-
-            <div class="pt-2 border-t border-slate-200/70 space-y-1 text-xs">
-              <div class="lang-en text-blue-800 leading-snug">🇬🇧 ${opt.en}</div>
-              <div class="lang-th text-teal-800 leading-snug">🇹🇭 ${opt.th}</div>
-            </div>
-          </div>
-        `;
-      }).join('');
-
-      return `
-        <div class="edu-card p-4 sm:p-5 space-y-3">
-          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
-            <h3 class="text-base font-black ${headerColorClass}">
-              ${titleZh}
-              <span class="lang-en text-xs font-medium text-blue-700 ml-1.5">🇬🇧 ${titleEn}</span>
-              <span class="lang-th text-xs font-medium text-teal-700 ml-1.5">🇹🇭 ${titleTh}</span>
-            </h3>
-            <span class="text-xs font-bold text-slate-500">共 ${options.length} 個選項・點擊即選</span>
-          </div>
-          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
-            ${cards}
-          </div>
-        </div>
-      `;
-    }
-
-    function renderStepGame() {
-      const step = gameState.currentStep;
-      const stepTitles = [
-        '第 1 關 / 共 6 關：選擇兒時趣事主線（20 個豐富故事任選！）',
-        '第 2 關 / 共 6 關：選擇四素背景（時・人・地・事 — 人物鎖定將連動後面全部關卡！）',
-        '第 3 關 / 共 6 關：片段（一）— 根據你的故事與人物，選擇好玩過程',
-        '第 4 關 / 共 6 關：片段（二）— 選擇搞笑高潮轉折與歡笑結局',
-        '第 5 關 / 共 6 關：總結段 — 選擇個人感受反思與童心期盼',
-        '第 6 關 / 共 6 關：引子段 — 倒敍法（物 → 事 → 情）首尾呼應'
-      ];
-
-      document.getElementById('progressStepText').textContent = stepTitles[step - 1];
-      const pct = Math.round((step / 6) * 100);
-      document.getElementById('progressPercentText').textContent = `進度 ${pct}%`;
-      document.getElementById('progressBarFill').style.width = `${pct}%`;
-
-      for (let i = 1; i <= 6; i++) {
-        const btn = document.getElementById('stepBtn' + i);
-        if (i === step) {
-          btn.className = 'py-2 px-2.5 rounded-xl text-xs font-black text-left border-2 border-teal-600 bg-teal-600 text-white shadow';
-        } else if (i < step) {
-          btn.className = 'py-2 px-2.5 rounded-xl text-xs font-bold text-left border border-emerald-300 bg-emerald-50 text-emerald-900';
-        } else {
-          btn.className = 'py-2 px-2.5 rounded-xl text-xs font-bold text-left border border-slate-200 bg-slate-50 text-slate-600';
-        }
-      }
-
-      document.getElementById('btnPrevStep').disabled = (step === 1);
-      document.getElementById('btnPrevStep').classList.toggle('opacity-40', step === 1);
-
-      const nextBtn = document.getElementById('btnNextStep');
-      if (step === 6) {
-        nextBtn.innerHTML = '🎉 完成闖關！生成寫作腦圖與佳作 →';
-        nextBtn.className = 'px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-black shadow-lg transition';
-      } else {
-        nextBtn.innerHTML = '下一關 → <span class="lang-en text-xs font-normal text-blue-200">Next</span> <span class="lang-th text-xs font-normal text-teal-200">ด่านถัดไป</span>';
-        nextBtn.className = 'px-6 py-2.5 rounded-xl bg-[#1e3a5f] hover:bg-[#152a45] text-white text-sm font-bold shadow-md transition';
-      }
-
-      const container = document.getElementById('stepBodyContainer');
-
-      // ---------------- 第 1 關：20 大兒時記趣故事主線 ----------------
-      if (step === 1) {
-        const storyCards = STORY_BRANCHES.map(st => {
-          const isSelected = (st.id === gameState.storyId);
-          return `
-            <div onclick="selectStoryBranch('${st.id}')"
-              class="choice-card edu-card p-3.5 border-2 flex flex-col justify-between gap-2 ${isSelected ? 'choice-selected' : 'border-slate-200'}">
-              <div class="flex items-start gap-3">
-                <div class="w-12 h-12 rounded-2xl bg-amber-50 border border-amber-200 flex items-center justify-center text-2xl shrink-0 shadow-sm">
-                  ${st.icon}
-                </div>
-                <div class="flex-1 min-w-0">
-                  <div class="flex flex-wrap items-center justify-between gap-1 mb-1">
-                    <span class="px-2 py-0.5 rounded-full bg-teal-100 text-teal-900 text-[11px] font-bold">${st.tag}</span>
-                    ${isSelected ? '<span class="px-2 py-0.5 rounded-full bg-teal-700 text-white text-[11px] font-black">✓ 已選</span>' : ''}
-                  </div>
-                  <h3 class="text-sm sm:text-base font-black text-[#1e3a5f] leading-snug">${st.title.zh}</h3>
-                  <p class="text-xs text-slate-600 mt-0.5 leading-snug">${st.desc.zh}</p>
-                </div>
-              </div>
-              <div class="pt-2 border-t border-slate-200/70 space-y-1 text-[11px]">
-                <div class="lang-en text-blue-800 leading-snug">🇬🇧 ${st.title.en}</div>
-                <div class="lang-th text-teal-800 leading-snug">🇹🇭 ${st.title.th}</div>
-              </div>
-            </div>
-          `;
-        }).join('');
-
-        container.innerHTML = `
-          <div class="edu-card p-4 bg-amber-50/80 border border-amber-300 flex items-center gap-3 text-xs sm:text-sm text-amber-950 font-bold">
-            <span class="text-2xl">🦋</span>
-            <div>
-              蝴蝶效應提示：這裡有 20 個兒時趣事任你選！選好故事後，第 2 至第 6 關的地點、動作、高潮與引子物件都會自動跟著改變！
-              <span class="lang-en block font-normal text-blue-800 mt-0.5">🇬🇧 Pick 1 of 20 stories! All later options will automatically match your choice.</span>
-              <span class="lang-th block font-normal text-teal-800 mt-0.5">🇹🇭 เลือก 1 จาก 20 เรื่อง ตัวเลือกทั้งหมดในด่านต่อไปจะเปลี่ยนตามเรื่องที่เลือก!</span>
-            </div>
-          </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-            ${storyCards}
-          </div>
-        `;
-        return;
-      }
-
-      // ---------------- 第 2 關：四素背景（時、人、地、事，各6選項） ----------------
-      if (step === 2) {
-        const s2 = getStep2Options();
-        container.innerHTML =
-          buildChoiceGridHtml('⏰ 2-1 選擇「時間（時）」', 'Choose Time', 'เลือกเวลา', 'text-sky-900', s2.timeOptions, gameState.timeIdx, 'selectOptionIndex', 'timeIdx') +
-          buildChoiceGridHtml('👨‍👩‍👧 2-2 選擇「人物（人）」— 蝴蝶效應核心！', 'Choose Character (Locks Later Stages!)', 'เลือกตัวละคร (เชื่อมโยงด่านต่อไป!)', 'text-rose-800', s2.whoOptions, 0, 'selectWhoRole', 'ROLE') +
-          buildChoiceGridHtml('🏠 2-3 選擇「地點（地）」', 'Choose Place', 'เลือกสถานที่', 'text-sky-900', s2.placeOptions, gameState.placeIdx, 'selectOptionIndex', 'placeIdx') +
-          buildChoiceGridHtml('💡 2-4 選擇「起因（事）」', 'Choose Cause', 'เลือกสาเหตุ', 'text-sky-900', s2.causeOptions, gameState.causeIdx, 'selectOptionIndex', 'causeIdx');
-        return;
-      }
-
-      // ---------------- 第 3 關：片段（一）好玩過程（各6選項） ----------------
-      if (step === 3) {
-        const s3 = getStep3Options();
-        const r = getCurrentRole();
-        container.innerHTML = `
-          <div class="edu-card p-3.5 bg-teal-50 border border-teal-300 text-xs font-bold text-teal-950">
-            🦋 已自動連動：本關動作與對話已配合你選的故事與人物【${r.zh}】！
-            <span class="lang-en font-normal text-blue-800 ml-1">(Synced with ${r.en})</span>
-            <span class="lang-th font-normal text-teal-800 ml-1">(เชื่อมโยงกับ${r.th})</span>
-          </div>
-        ` +
-          buildChoiceGridHtml('🏃 3-1 選擇「趣味動作」', 'Choose Fun Action', 'เลือกท่าทางสนุกๆ', 'text-amber-900', s3.p1ActionOptions, gameState.p1ActionIdx, 'selectOptionIndex', 'p1ActionIdx') +
-          buildChoiceGridHtml(`💬 3-2 選擇「${r.zh}的反應／對話」`, `Choose ${r.en}'s Reaction`, `เลือกปฏิกิริยาของ${r.th}`, 'text-amber-900', s3.p1WarnOptions, gameState.p1WarnIdx, 'selectOptionIndex', 'p1WarnIdx') +
-          buildChoiceGridHtml('💭 3-3 選擇「心理獨白」', 'Choose Inner Thought', 'เลือกความคิดในใจ', 'text-fuchsia-900', s3.p1ThoughtOptions, gameState.p1ThoughtIdx, 'selectOptionIndex', 'p1ThoughtIdx');
-        return;
-      }
-
-      // ---------------- 第 4 關：片段（二）高潮與結局（各6選項） ----------------
-      if (step === 4) {
-        const s4 = getStep4Options();
-        const r = getCurrentRole();
-        container.innerHTML = `
-          <div class="edu-card p-3.5 bg-rose-50 border border-rose-300 text-xs font-bold text-rose-950">
-            🦋 高潮連動：結局人物已鎖定為【${r.zh}】，確保前後一致！
-            <span class="lang-en font-normal text-blue-800 ml-1">(Ending locked to ${r.en})</span>
-            <span class="lang-th font-normal text-teal-800 ml-1">(ตอนจบเชื่อมโยงกับ${r.th})</span>
-          </div>
-        ` +
-          buildChoiceGridHtml('💥 4-1 選擇「意外／趣事高潮」', 'Choose Funny Twist', 'เลือกจุดหักมุมสุดฮา', 'text-rose-900', s4.p2TwistOptions, gameState.p2TwistIdx, 'selectOptionIndex', 'p2TwistIdx') +
-          buildChoiceGridHtml('😆 4-2 選擇「五官神態與動作」', 'Choose Expression & Action', 'เลือกสีหน้าและท่าทาง', 'text-rose-900', s4.p2ReactionOptions, gameState.p2ReactionIdx, 'selectOptionIndex', 'p2ReactionIdx') +
-          buildChoiceGridHtml(`🎉 4-3 選擇「與${r.zh}的歡笑結局」`, 'Choose Happy Ending', 'เลือกตอนจบแสนสนุก', 'text-rose-900', s4.p2EndingOptions, gameState.p2EndingIdx, 'selectOptionIndex', 'p2EndingIdx');
-        return;
-      }
-
-      // ---------------- 第 5 關：總結段（各6選項） ----------------
-      if (step === 5) {
-        const s5 = getStep5Options();
-        container.innerHTML =
-          buildChoiceGridHtml('💡 5-1 選擇「個人感受／道理反思」', 'Choose Feeling & Reflection', 'เลือกความรู้สึกและข้อคิด', 'text-purple-900', s5.moralOptions, gameState.moralIdx, 'selectOptionIndex', 'moralIdx') +
-          buildChoiceGridHtml('🌱 5-2 選擇「童心期盼」', 'Choose Hope & Wish', 'เลือกความปรารถนา', 'text-purple-900', s5.futureOptions, gameState.futureIdx, 'selectOptionIndex', 'futureIdx');
-        return;
-      }
-
-      // ---------------- 第 6 關：引子段（倒敍法：物 → 事 → 情，各6選項） ----------------
-      if (step === 6) {
-        const s6 = getStep6Options();
-        container.innerHTML =
-          buildChoiceGridHtml('① 6-1 選擇引子「物（引發回憶的物件）」', 'Choose Object', 'เลือกสิ่งของ', 'text-emerald-900', s6.introObjOptions, gameState.introObjIdx, 'selectOptionIndex', 'introObjIdx') +
-          buildChoiceGridHtml('② 6-2 選擇引子「事（聯想到的趣事）」', 'Choose Event', 'เลือกเหตุการณ์', 'text-emerald-900', s6.introEventOptions, gameState.introEventIdx, 'selectOptionIndex', 'introEventIdx') +
-          buildChoiceGridHtml('③ 6-3 選擇引子「情（至今的感受）」', 'Choose Feeling', 'เลือกความรู้สึก', 'text-emerald-900', s6.introFeelingOptions, gameState.introFeelingIdx, 'selectOptionIndex', 'introFeelingIdx');
-      }
-    }
-
-    // =========================================================================
-    // 11. 彙整當前所有已選結果（供腦圖與五段式佳作共用）
-    // =========================================================================
-    function getResolvedSelections() {
-      const story = getCurrentStory();
-      const s2 = getStep2Options();
-      const s3 = getStep3Options();
-      const s4 = getStep4Options();
-      const s5 = getStep5Options();
-      const s6 = getStep6Options();
-
-      return {
-        story,
-        time: s2.timeOptions[gameState.timeIdx] || s2.timeOptions[0],
-        who: s2.whoOptions.find(w => w.role === gameState.roleKey) || s2.whoOptions[0],
-        place: s2.placeOptions[gameState.placeIdx] || s2.placeOptions[0],
-        cause: s2.causeOptions[gameState.causeIdx] || s2.causeOptions[0],
-        p1Action: s3.p1ActionOptions[gameState.p1ActionIdx] || s3.p1ActionOptions[0],
-        p1Warn: s3.p1WarnOptions[gameState.p1WarnIdx] || s3.p1WarnOptions[0],
-        p1Thought: s3.p1ThoughtOptions[gameState.p1ThoughtIdx] || s3.p1ThoughtOptions[0],
-        p2Twist: s4.p2TwistOptions[gameState.p2TwistIdx] || s4.p2TwistOptions[0],
-        p2Reaction: s4.p2ReactionOptions[gameState.p2ReactionIdx] || s4.p2ReactionOptions[0],
-        p2Ending: s4.p2EndingOptions[gameState.p2EndingIdx] || s4.p2EndingOptions[0],
-        moral: s5.moralOptions[gameState.moralIdx] || s5.moralOptions[0],
-        future: s5.futureOptions[gameState.futureIdx] || s5.futureOptions[0],
-        introObj: s6.introObjOptions[gameState.introObjIdx] || s6.introObjOptions[0],
-        introEvent: s6.introEventOptions[gameState.introEventIdx] || s6.introEventOptions[0],
-        introFeeling: s6.introFeelingOptions[gameState.introFeelingIdx] || s6.introFeelingOptions[0]
-      };
-    }
-
-    // =========================================================================
-    // 12. 渲染視覺化《兒時記趣》寫作腦圖（三語對照）
-    // =========================================================================
-    function formatMapCellHtml(opt) {
-      return `
-        <div class="font-bold text-[#1e3a5f] text-xs sm:text-sm leading-snug">${opt.zh}</div>
-        <div class="lang-en text-[11px] text-blue-800 mt-1 leading-snug">🇬🇧 ${opt.en}</div>
-        <div class="lang-th text-[11px] text-teal-800 mt-0.5 leading-snug">🇹🇭 ${opt.th}</div>
-      `;
-    }
-
-    function renderMindMap() {
-      updateMindMapHeader();
-      const sel = getResolvedSelections();
-
-      document.getElementById('mapStoryTag').textContent = `${sel.story.icon} ${sel.story.title.zh}`;
-
-      document.getElementById('mapBoxObj').innerHTML = formatMapCellHtml(sel.introObj);
-      document.getElementById('mapBoxEvent').innerHTML = formatMapCellHtml(sel.introEvent);
-      document.getElementById('mapBoxFeeling').innerHTML = formatMapCellHtml(sel.introFeeling);
-
-      document.getElementById('mapBoxTime').innerHTML = formatMapCellHtml(sel.time);
-      document.getElementById('mapBoxWho').innerHTML = formatMapCellHtml(sel.who);
-      document.getElementById('mapBoxPlace').innerHTML = formatMapCellHtml(sel.place);
-      document.getElementById('mapBoxCause').innerHTML = formatMapCellHtml(sel.cause);
-
-      document.getElementById('mapBoxP1Action').innerHTML = formatMapCellHtml(sel.p1Action);
-      document.getElementById('mapBoxP1Warn').innerHTML = formatMapCellHtml(sel.p1Warn);
-      document.getElementById('mapBoxP1Thought').innerHTML = formatMapCellHtml(sel.p1Thought);
-
-      document.getElementById('mapBoxP2Twist').innerHTML = formatMapCellHtml(sel.p2Twist);
-      document.getElementById('mapBoxP2Reaction').innerHTML = formatMapCellHtml(sel.p2Reaction);
-      document.getElementById('mapBoxP2Ending').innerHTML = formatMapCellHtml(sel.p2Ending);
-
-      document.getElementById('mapBoxMoral').innerHTML = formatMapCellHtml(sel.moral);
-      document.getElementById('mapBoxFuture').innerHTML = formatMapCellHtml(sel.future);
-    }
-
-    // =========================================================================
-    // 13. 渲染五段式精簡佳作（目標 115–155 字，符合非華語減半要求）
-    // =========================================================================
-    function toggleSkillsHighlight() {
-      gameState.skillsHighlight = !gameState.skillsHighlight;
-      const container = document.getElementById('essayParagraphsContainer');
-      const btn = document.getElementById('toggleSkillsBtn');
-      const legend = document.getElementById('skillsLegendBar');
-      if (gameState.skillsHighlight) {
-        container.classList.add('skills-on');
-        legend.classList.remove('hidden');
-        btn.textContent = '🎨 寫作技巧彩色標記：開啟';
-      } else {
-        container.classList.remove('skills-on');
-        legend.classList.add('hidden');
-        btn.textContent = '🎨 寫作技巧彩色標記：關閉';
-      }
-    }
-
-    function renderFullEssay() {
-      const sel = getResolvedSelections();
-
-      const paragraphs = [
-        {
-          label: '第一段：引子（倒敍法：物 → 事 → 情）',
-          badgeColor: 'bg-emerald-600',
-          zhHtml: `　　看見<span class="hl-desc">${sel.introObj.zh}</span>，我就想起<span class="hl-desc">${sel.introEvent.zh}</span>，<span class="hl-emotion">${sel.introFeeling.zh}</span>。`,
-          zhPlain: `　　看見${sel.introObj.zh}，我就想起${sel.introEvent.zh}，${sel.introFeeling.zh}。`,
-          en: `Seeing ${sel.introObj.en}, I think of ${sel.introEvent.en}, which ${sel.introFeeling.en}.`,
-          th: `เมื่อเห็น${sel.introObj.th} ฉันก็นึกถึง${sel.introEvent.th} ซึ่ง${sel.introFeeling.th}`
-        },
-        {
-          label: '第二段：過渡段／四素句段（背景）',
-          badgeColor: 'bg-sky-600',
-          zhHtml: `　　<span class="hl-desc">${sel.time.zh}</span>，我和<span class="hl-desc">${sel.who.zh}</span>在<span class="hl-desc">${sel.place.zh}</span>。<span class="hl-desc">${sel.cause.zh}</span>。`,
-          zhPlain: `　　${sel.time.zh}，我和${sel.who.zh}在${sel.place.zh}。${sel.cause.zh}。`,
-          en: `Back ${sel.time.en}, ${sel.who.en} and I were ${sel.place.en}. ${sel.cause.en.charAt(0).toUpperCase() + sel.cause.en.slice(1)}.`,
-          th: `${sel.time.th} ฉันกับ${sel.who.th}อยู่${sel.place.th} ${sel.cause.th}`
-        },
-        {
-          label: '第三段：片段（一）好玩過程 😊',
-          badgeColor: 'bg-amber-600',
-          zhHtml: `　　<span class="hl-action">${sel.p1Action.zh}</span>。<span class="hl-desc">${sel.p1Warn.zh}</span>我心想：<span class="hl-thought">${sel.p1Thought.zh}</span>`,
-          zhPlain: `　　${sel.p1Action.zh}。${sel.p1Warn.zh}我心想：${sel.p1Thought.zh}`,
-          en: `${sel.p1Action.en}. ${sel.p1Warn.en} I thought, ${sel.p1Thought.en}`,
-          th: `${sel.p1Action.th} ${sel.p1Warn.th} ฉันคิดในใจว่า ${sel.p1Thought.th}`
-        },
-        {
-          label: '第四段：片段（二）高潮與結局 😂',
-          badgeColor: 'bg-rose-600',
-          zhHtml: `　　誰知<span class="hl-desc">${sel.p2Twist.zh}</span>，<span class="hl-face">${sel.p2Reaction.zh}</span>。最後<span class="hl-action">${sel.p2Ending.zh}</span>。`,
-          zhPlain: `　　誰知${sel.p2Twist.zh}，${sel.p2Reaction.zh}。最後${sel.p2Ending.zh}。`,
-          en: `Unexpectedly, ${sel.p2Twist.en}, and ${sel.p2Reaction.en}. Finally, ${sel.p2Ending.en}.`,
-          th: `คาดไม่ถึงว่า${sel.p2Twist.th} ${sel.p2Reaction.th} สุดท้าย${sel.p2Ending.th}`
-        },
-        {
-          label: '第五段：總結段（感受與期盼）🌟',
-          badgeColor: 'bg-purple-600',
-          zhHtml: `　　<span class="hl-moral">${sel.moral.zh}</span>。<span class="hl-moral">${sel.future.zh}</span>！`,
-          zhPlain: `　　${sel.moral.zh}。${sel.future.zh}！`,
-          en: `${sel.moral.en}. ${sel.future.en}!`,
-          th: `${sel.moral.th} ${sel.future.th}!`
-        }
-      ];
-
-      const fullPlainZh = paragraphs.map(p => p.zhPlain.replace(/　/g, '')).join('');
-      const charCount = fullPlainZh.length;
-      document.getElementById('essayWordCount').textContent =
-        `字數：${charCount} 字（${charCount >= 110 ? '已達非華語 110 字要求 ✅' : '接近 110 字目標'}）`;
-
-      document.getElementById('essayParagraphsContainer').innerHTML = paragraphs.map(p => `
-        <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm space-y-2.5">
-          <div class="flex items-center justify-between">
-            <span class="px-3 py-1 rounded-full ${p.badgeColor} text-white text-xs font-bold">
-              ${p.label}
-            </span>
-          </div>
-          <p class="text-base sm:text-lg leading-loose text-[#1e3a5f] font-medium">
-            ${p.zhHtml}
-          </p>
-          <div class="pt-2 border-t border-slate-100 space-y-1.5 text-xs">
-            <div class="lang-en text-blue-900 bg-blue-50/70 px-3 py-1.5 rounded-lg">
-              <span class="font-bold">🇬🇧 English: </span>${p.en}
-            </div>
-            <div class="lang-th text-teal-900 bg-teal-50/70 px-3 py-1.5 rounded-lg">
-              <span class="font-bold">🇹🇭 泰文對照：</span>${p.th}
-            </div>
-          </div>
-        </div>
-      `).join('');
-
-      window.__latestExportText = buildExportText(sel, paragraphs, charCount);
-    }
-
-    function buildExportText(sel, paragraphs, charCount) {
-      let lines = [
-        `九龍靈光小學｜六年級《兒時記趣》三語寫作腦圖與五段佳作（非華語精簡版）`,
-        `班別：${gameState.studentClass}　姓名：${gameState.studentName}　字數：${charCount} 字`,
-        `故事主線：${sel.story.title.zh}`,
-        `====================================`,
-        `【寫作腦圖摘要】`,
-        `1. 引子（物→事→情）：${sel.introObj.zh} → ${sel.introEvent.zh} → ${sel.introFeeling.zh}`,
-        `2. 背景（時/人/地/事）：${sel.time.zh}｜${sel.who.zh}｜${sel.place.zh}｜${sel.cause.zh}`,
-        `3. 片段(一)：${sel.p1Action.zh}；${sel.p1Warn.zh}；${sel.p1Thought.zh}`,
-        `4. 片段(二)：${sel.p2Twist.zh}；${sel.p2Reaction.zh}；${sel.p2Ending.zh}`,
-        `5. 總結段：${sel.moral.zh}；${sel.future.zh}`,
-        `====================================`,
-        `【五段式佳作（繁體中文・英文・泰文）】`,
-        ``
-      ];
-      paragraphs.forEach(p => {
-        lines.push(`◆ ${p.label}`);
-        lines.push(p.zhPlain);
-        lines.push(`🇬🇧 ${p.en}`);
-        lines.push(`🇹🇭 ${p.th}`);
-        lines.push('');
-      });
-      return lines.join('\n');
-    }
-
-    function copyFullEssay() {
-      const text = window.__latestExportText || '';
-      const textarea = document.createElement('textarea');
-      textarea.value = text;
-      textarea.style.position = 'fixed';
-      textarea.style.opacity = '0';
-      document.body.appendChild(textarea);
-      textarea.select();
-      try {
-        document.execCommand('copy');
-        const toast = document.getElementById('copyAlertBox');
-        toast.classList.remove('hidden');
-        setTimeout(() => toast.classList.add('hidden'), 3000);
-      } catch (e) {
-        console.error('Copy failed', e);
-      }
-      document.body.removeChild(textarea);
-    }
-
-    // =========================================================================
-    // 14. 啟動初始化
-    // =========================================================================
-    window.addEventListener('DOMContentLoaded', () => {
-      renderStudentButtons();
-      setLangMode('all');
-      renderButterflyChainTracker();
-      renderStepGame();
-      renderMindMap();
-      renderFullEssay();
-    });
-  </script>
+  }else if(key==="person"){
+    if(stories[S.story].roles.includes(val))S.person=val;
+    else return;
+  }else{
+    const pool=key==="prep"?stories[S.story].prep
+      :key==="event"?stories[S.story].events:choices[key];
+    const i=Number(val);
+    if(!pool||!Number.isInteger(i)||!pool[i])return;
+    S[key]=i;
+  }
+  syncModel();save();render();
+}
+
+function toast(a){
+  const el=document.getElementById("toast");
+  el.innerHTML=both(a);el.hidden=false;
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>el.hidden=true,3500);
+}
+
+async function copy(){
+  if(!S.draft.trim()){
+    toast(T("先寫一些內容吧。","Write something first.","เขียนข้อความก่อนนะ"));
+    return;
+  }
+  let ok=false;
+  try{
+    await navigator.clipboard.writeText(S.draft);
+    ok=true;
+  }catch(_){
+    const temp=document.createElement("textarea");
+    temp.value=S.draft;document.body.appendChild(temp);temp.select();
+    try{ok=document.execCommand("copy");}catch(_){}
+    temp.remove();
+  }
+  toast(ok
+    ?T("✅ 作文已複製！","Writing copied!","คัดลอกงานเขียนแล้ว")
+    :T("複製未成功，請選取文字手動複製。","Please select and copy the text manually.","โปรดเลือกข้อความและคัดลอกด้วยตนเอง"));
+}
+
+function download(){
+  const a=document.createElement("a");
+  const url=URL.createObjectURL(new Blob(
+    ["\ufeff"+plain(U.title)+"\n\n"+S.draft],
+    {type:"text/plain;charset=utf-8"}
+  ));
+  a.href=url;
+  a.download="渴望與失望_我的作文.txt";
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+
+function print(){
+  document.getElementById("printSheet").innerHTML=`
+    <h1>${both(U.title)}</h1>
+    <p>${both(U.length)}</p>
+    ${S.draft.split(/\n+/).filter(Boolean).map(p=>`<p>${esc(p)}</p>`).join("")}
+    <p>${countHan(S.draft)} / 100–150</p>`;
+  window.print();
+}
+
+document.addEventListener("input",e=>{
+  if(e.target.id!=="draft")return;
+  S.draft=e.target.value;
+  S.dirty=S.draft!==S.base;
+  save();
+  document.getElementById("live").innerHTML=statsHTML();
+});
+
+document.addEventListener("click",e=>{
+  const b=e.target.closest("button[data-act]");
+  if(!b)return;
+  const act=b.dataset.act;
+  if(act==="pick"){choose(b.dataset.key,b.dataset.val);return}
+  if(act==="copy"){copy();return}
+  if(act==="download"){download();return}
+  if(act==="print"){print();return}
+  if(act==="lang"){
+    if(!["en","th"].includes(b.dataset.lang))return;
+    S.lang=b.dataset.lang;
+  }
+  if(act==="view"){
+    S.view=b.dataset.view==="words"?"words":"builder";
+  }
+  if(act==="write"){S.view="builder";S.step=6}
+  if(act==="step"){
+    const n=Number(b.dataset.step);
+    if(!Number.isInteger(n)||n<1||n>6)return;
+    S.view="builder";S.step=n;
+  }
+  if(act==="insert"){
+    if(S.dirty&&!confirm(plain(U.replaceAsk)))return;
+    S.dirty=false;S.base=modelText();S.draft=S.base;
+  }
+  if(act==="reset"){
+    if(!confirm(plain(U.clearAsk)))return;
+    const lang=S.lang;
+    S=fresh();S.lang=lang;syncModel();
+  }
+  save();render();
+  if(["view","write","step","reset"].includes(act)){
+    window.scrollTo({top:0,behavior:"smooth"});
+  }
+});
+
+load();
+render();
+})();
+</script>
 </body>
 </html>
